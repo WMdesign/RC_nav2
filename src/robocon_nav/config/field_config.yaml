@@ -1,0 +1,80 @@
+arena:
+  x_min: -7.0
+  x_max: 7.0
+  y_min: -3.0
+  y_max: 3.0
+  margin: 0.30
+  resolution: 0.02
+
+start_zones:
+  start_1: [0.0, 0.0, 0.0]
+  start_2: [-6.2, -2.0, 0.0]
+
+obstacles:
+  high_wall:
+    type: high_wall
+    entry_a: [1.35, 2.0, 0.0]
+    entry_b: [2.65, 2.0, 3.1416]
+    shapes:
+      - {kind: box, cx: 2.0, cy: 2.0, sx: 0.08, sy: 0.80}
+
+  single_log_bridge:
+    type: bridge
+    entry_a: [-3.05, 2.0, 0.0]
+    entry_b: [1.05, 2.0, 3.1416]
+    shapes:
+      - {kind: box, cx: -1.0, cy: 2.0, sx: 3.0, sy: 0.40}
+
+  stepping_stones:
+    type: plum_piles
+    entry_a: [3.20, 2.10, 0.0]
+    entry_b: [6.75, 2.10, 3.1416]
+    shapes:
+      - {kind: box, cx: 5.075, cy: 2.10, sx: 2.75, sy: 0.80}
+
+  brick_wood_pit:
+    type: pit
+    entry_a: [-4.20, 1.95, 3.1416]
+    entry_b: [-6.20, -0.05, 1.5708]
+    shapes:
+      - {kind: box, cx: -5.70, cy: 1.95, sx: 2.00, sy: 1.00}
+      - {kind: box, cx: -6.20, cy: 0.95, sx: 1.00, sy: 1.00}
+
+  ravine_combo:
+    type: ravine
+    entry_a: [-3.50, -2.00, 3.1416]
+    entry_b: [-6.20, -0.15, -1.5708]
+    shapes:
+      - {kind: box, cx: -5.30, cy: -2.00, sx: 2.60, sy: 0.80}
+      - {kind: box, cx: -6.20, cy: -1.10, sx: 0.80, sy: 1.00}
+
+  tire_array:
+    type: tires
+    entry_a: [-3.55, -2.00, 0.0]
+    entry_b: [-0.45, -2.00, 3.1416]
+    shapes:
+      - {kind: box, cx: -2.00, cy: -2.00, sx: 2.24, sy: 1.12}
+
+  limit_frame:
+    type: limit_frame
+    # 仅标记 4 根立柱，保留中间 800mm 通道供直接穿行
+    entry_a: [0.10, -2.02, 0.0]
+    entry_b: [1.90, -2.02, 3.1416]
+    shapes:
+      - {kind: circle, cx: 1.42, cy: -1.60, r: 0.04}
+      - {kind: circle, cx: 0.58, cy: -1.60, r: 0.04}
+      - {kind: circle, cx: 1.42, cy: -2.44, r: 0.04}
+      - {kind: circle, cx: 0.58, cy: -2.44, r: 0.04}
+
+  slalom:
+    type: slalom
+    # 6 根直径 100mm 立柱，中间通道开放，可直接绕桩
+    entry_a: [3.00, -2.00, 0.0]
+    entry_b: [6.15, 0.25, -1.5708]
+    shapes:
+      - {kind: circle, cx: 6.0, cy: -2.0, r: 0.055}
+      - {kind: circle, cx: 5.1, cy: -2.0, r: 0.055}
+      - {kind: circle, cx: 4.2, cy: -2.0, r: 0.055}
+      - {kind: circle, cx: 3.3, cy: -2.0, r: 0.055}
+      - {kind: circle, cx: 6.0, cy: -1.1, r: 0.055}
+      - {kind: circle, cx: 6.0, cy: -0.2, r: 0.055}
