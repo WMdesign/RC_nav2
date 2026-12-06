@@ -1035,22 +1035,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_00_collision">
-          <pose>3 -2 0.002 0 0 1.57079632679</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_A_01_visual">
           <pose>2.9799 -1.925 0.002 0 0 2.09439510239</pose>
           <geometry>
@@ -1063,22 +1047,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_01_collision">
-          <pose>2.9799 -1.925 0.002 0 0 2.09439510239</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_A_02_visual">
           <pose>2.925 -1.8701 0.002 0 0 2.61799387799</pose>
           <geometry>
@@ -1091,22 +1059,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_02_collision">
-          <pose>2.925 -1.8701 0.002 0 0 2.61799387799</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_A_03_visual">
           <pose>2.85 -1.85 0.002 0 0 3.14159265359</pose>
           <geometry>
@@ -1119,22 +1071,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_03_collision">
-          <pose>2.85 -1.85 0.002 0 0 3.14159265359</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_A_04_visual">
           <pose>2.775 -1.8701 0.002 0 0 3.66519142919</pose>
           <geometry>
@@ -1147,22 +1083,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_04_collision">
-          <pose>2.775 -1.8701 0.002 0 0 3.66519142919</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_A_05_visual">
           <pose>2.7201 -1.925 0.002 0 0 4.18879020479</pose>
           <geometry>
@@ -1175,22 +1095,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_05_collision">
-          <pose>2.7201 -1.925 0.002 0 0 4.18879020479</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_A_06_visual">
           <pose>2.7 -2 0.002 0 0 4.71238898038</pose>
           <geometry>
@@ -1203,22 +1107,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_06_collision">
-          <pose>2.7 -2 0.002 0 0 4.71238898038</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_A_07_visual">
           <pose>2.7201 -2.075 0.002 0 0 5.23598775598</pose>
           <geometry>
@@ -1231,22 +1119,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_07_collision">
-          <pose>2.7201 -2.075 0.002 0 0 5.23598775598</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_A_08_visual">
           <pose>2.775 -2.1299 0.002 0 0 5.75958653158</pose>
           <geometry>
@@ -1259,22 +1131,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_08_collision">
-          <pose>2.775 -2.1299 0.002 0 0 5.75958653158</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_A_09_visual">
           <pose>2.85 -2.15 0.002 0 0 6.28318530718</pose>
           <geometry>
@@ -1287,22 +1143,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_09_collision">
-          <pose>2.85 -2.15 0.002 0 0 6.28318530718</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_A_10_visual">
           <pose>2.925 -2.1299 0.002 0 0 6.80678408278</pose>
           <geometry>
@@ -1315,22 +1155,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_10_collision">
-          <pose>2.925 -2.1299 0.002 0 0 6.80678408278</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_A_11_visual">
           <pose>2.9799 -2.075 0.002 0 0 7.33038285838</pose>
           <geometry>
@@ -1343,22 +1167,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_A_11_collision">
-          <pose>2.9799 -2.075 0.002 0 0 7.33038285838</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_00_visual">
           <pose>6.15 0.25 0.002 0 0 1.57079632679</pose>
           <geometry>
@@ -1371,22 +1179,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_00_collision">
-          <pose>6.15 0.25 0.002 0 0 1.57079632679</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_01_visual">
           <pose>6.1299 0.325 0.002 0 0 2.09439510239</pose>
           <geometry>
@@ -1399,22 +1191,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_01_collision">
-          <pose>6.1299 0.325 0.002 0 0 2.09439510239</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_02_visual">
           <pose>6.075 0.3799 0.002 0 0 2.61799387799</pose>
           <geometry>
@@ -1427,22 +1203,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_02_collision">
-          <pose>6.075 0.3799 0.002 0 0 2.61799387799</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_03_visual">
           <pose>6 0.4 0.002 0 0 3.14159265359</pose>
           <geometry>
@@ -1455,22 +1215,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_03_collision">
-          <pose>6 0.4 0.002 0 0 3.14159265359</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_04_visual">
           <pose>5.925 0.3799 0.002 0 0 3.66519142919</pose>
           <geometry>
@@ -1483,22 +1227,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_04_collision">
-          <pose>5.925 0.3799 0.002 0 0 3.66519142919</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_05_visual">
           <pose>5.8701 0.325 0.002 0 0 4.18879020479</pose>
           <geometry>
@@ -1511,22 +1239,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_05_collision">
-          <pose>5.8701 0.325 0.002 0 0 4.18879020479</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_06_visual">
           <pose>5.85 0.25 0.002 0 0 4.71238898038</pose>
           <geometry>
@@ -1539,22 +1251,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_06_collision">
-          <pose>5.85 0.25 0.002 0 0 4.71238898038</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_07_visual">
           <pose>5.8701 0.175 0.002 0 0 5.23598775598</pose>
           <geometry>
@@ -1567,22 +1263,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_07_collision">
-          <pose>5.8701 0.175 0.002 0 0 5.23598775598</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_08_visual">
           <pose>5.925 0.1201 0.002 0 0 5.75958653158</pose>
           <geometry>
@@ -1595,22 +1275,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_08_collision">
-          <pose>5.925 0.1201 0.002 0 0 5.75958653158</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_09_visual">
           <pose>6 0.1 0.002 0 0 6.28318530718</pose>
           <geometry>
@@ -1623,22 +1287,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_09_collision">
-          <pose>6 0.1 0.002 0 0 6.28318530718</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_10_visual">
           <pose>6.075 0.1201 0.002 0 0 6.80678408278</pose>
           <geometry>
@@ -1651,22 +1299,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_10_collision">
-          <pose>6.075 0.1201 0.002 0 0 6.80678408278</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_B_11_visual">
           <pose>6.1299 0.175 0.002 0 0 7.33038285838</pose>
           <geometry>
@@ -1679,22 +1311,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_B_11_collision">
-          <pose>6.1299 0.175 0.002 0 0 7.33038285838</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_00_visual">
           <pose>6.4682 -2.3182 0.002 0 0 1.57079632679</pose>
           <geometry>
@@ -1707,22 +1323,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_00_collision">
-          <pose>6.4682 -2.3182 0.002 0 0 1.57079632679</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_01_visual">
           <pose>6.4481 -2.2432 0.002 0 0 2.09439510239</pose>
           <geometry>
@@ -1735,22 +1335,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_01_collision">
-          <pose>6.4481 -2.2432 0.002 0 0 2.09439510239</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_02_visual">
           <pose>6.3932 -2.1883 0.002 0 0 2.61799387799</pose>
           <geometry>
@@ -1763,22 +1347,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_02_collision">
-          <pose>6.3932 -2.1883 0.002 0 0 2.61799387799</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_03_visual">
           <pose>6.3182 -2.1682 0.002 0 0 3.14159265359</pose>
           <geometry>
@@ -1791,22 +1359,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_03_collision">
-          <pose>6.3182 -2.1682 0.002 0 0 3.14159265359</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_04_visual">
           <pose>6.2432 -2.1883 0.002 0 0 3.66519142919</pose>
           <geometry>
@@ -1819,22 +1371,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_04_collision">
-          <pose>6.2432 -2.1883 0.002 0 0 3.66519142919</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_05_visual">
           <pose>6.1883 -2.2432 0.002 0 0 4.18879020479</pose>
           <geometry>
@@ -1847,22 +1383,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_05_collision">
-          <pose>6.1883 -2.2432 0.002 0 0 4.18879020479</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_06_visual">
           <pose>6.1682 -2.3182 0.002 0 0 4.71238898038</pose>
           <geometry>
@@ -1875,22 +1395,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_06_collision">
-          <pose>6.1682 -2.3182 0.002 0 0 4.71238898038</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_07_visual">
           <pose>6.1883 -2.3932 0.002 0 0 5.23598775598</pose>
           <geometry>
@@ -1903,22 +1407,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_07_collision">
-          <pose>6.1883 -2.3932 0.002 0 0 5.23598775598</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_08_visual">
           <pose>6.2432 -2.4481 0.002 0 0 5.75958653158</pose>
           <geometry>
@@ -1931,22 +1419,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_08_collision">
-          <pose>6.2432 -2.4481 0.002 0 0 5.75958653158</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_09_visual">
           <pose>6.3182 -2.4682 0.002 0 0 6.28318530718</pose>
           <geometry>
@@ -1959,22 +1431,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_09_collision">
-          <pose>6.3182 -2.4682 0.002 0 0 6.28318530718</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_10_visual">
           <pose>6.3932 -2.4481 0.002 0 0 6.80678408278</pose>
           <geometry>
@@ -1987,22 +1443,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_10_collision">
-          <pose>6.3932 -2.4481 0.002 0 0 6.80678408278</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="L_reach_C_11_visual">
           <pose>6.4481 -2.3932 0.002 0 0 7.33038285838</pose>
           <geometry>
@@ -2015,22 +1455,6 @@
             <diffuse>1 0 0 1</diffuse>
           </material>
         </visual>
-        <collision name="L_reach_C_11_collision">
-          <pose>6.4481 -2.3932 0.002 0 0 7.33038285838</pose>
-          <geometry>
-            <box>
-              <size>0.0776 0.02 0.004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode>
-                <mu>1</mu>
-                <mu2>1</mu2>
-              </ode>
-            </friction>
-          </surface>
-        </collision>
         <visual name="pit_wall_left_visual">
           <pose>-6.6875 1.45 0.075 0 0 0</pose>
           <geometry>

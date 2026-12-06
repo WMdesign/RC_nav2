@@ -26,4 +26,5 @@ install(DIRECTORY config launch maps scripts
   DESTINATION share/${PROJECT_NAME}
 )
 
+install(PROGRAMS scripts/slalom_runner.py DESTINATION lib/${PROJECT_NAME})
 ament_package()
