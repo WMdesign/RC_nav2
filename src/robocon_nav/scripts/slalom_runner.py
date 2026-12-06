@@ -64,8 +64,8 @@ class SlalomRunner(Node):
         self.declare_parameter('direction', 'forward')     # forward (A->B) | reverse (B->A)
         self.declare_parameter('lateral_offset', 0.39)     # 绕桩侧向偏移(m)，增大安全余量
         self.declare_parameter('lookahead_dist', 0.22)     # 缩短前瞻距离，防止S弯内切抄近道
-        self.declare_parameter('max_vx', 0.20)             # 直线段最大线速度(m/s)
-        self.declare_parameter('min_vx', 0.04)             # 急弯段最小线速度(m/s)
+        self.declare_parameter('max_vx', 0.35)             # 直线段最大线速度(m/s)
+        self.declare_parameter('min_vx', 0.12)             # 急弯段最小线速度(m/s)
 
         self.mode = self.get_parameter('mode').value
         self.direction = self.get_parameter('direction').value
@@ -407,11 +407,11 @@ class SlalomRunner(Node):
             k_ff = self.curvatures[self.closest_idx]
 
             align_factor = max(0.20, math.cos(e_yaw))
-            vx = (self.max_vx * align_factor) / (1.0 + 1.8 * abs(k_ff))
+            vx = (self.max_vx * align_factor) / (1.0 + 0.8 * abs(k_ff))
             vx = max(self.min_vx, min(self.max_vx, vx))
 
             stanley_steer = e_yaw + math.atan2(1.5 * e_ct, max(vx, 0.20))
-            wz = 0.6 * vx * k_ff + 1.4 * stanley_steer
+            wz = 0.85 * vx * k_ff + 1.4 * stanley_steer
             wz = max(-1.0, min(1.0, wz))
 
             cmd = Twist()
