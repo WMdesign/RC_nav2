@@ -9,6 +9,23 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclpy REQUIRED)
 find_package(nav2_bringup REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(nav_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(tf2 REQUIRED)
+find_package(tf2_ros REQUIRED)
+
+add_executable(elevation_costmap_node src/elevation_costmap_node.cpp)
+target_compile_features(elevation_costmap_node PUBLIC cxx_std_17)
+ament_target_dependencies(elevation_costmap_node
+  rclcpp
+  sensor_msgs
+  nav_msgs
+  geometry_msgs
+  tf2
+  tf2_ros
+)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -27,4 +44,7 @@ install(DIRECTORY config launch maps scripts
 )
 
 install(PROGRAMS scripts/slalom_runner.py DESTINATION lib/${PROJECT_NAME})
+install(TARGETS elevation_costmap_node
+  DESTINATION lib/${PROJECT_NAME}
+)
 ament_package()
