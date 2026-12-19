@@ -116,7 +116,7 @@ public:
     // @param data 地图数据
     void setMap(int width, int height, float mapping, float originx, float originy, std::vector<int8_t>& data);
 
-    // @brief 设置外部连续三层代价地图（[0..254]）
+    // @brief 设置外部连续三层代价地图（[0..254]，255 表示未知盲区）
     // @param width 地图宽度
     // @param height 地图高度
     // @param mapping 地图分辨率（米/栅格）
@@ -125,11 +125,13 @@ public:
     // @param data 三层代价数据指针（长度 width * height）
     // @param squeeze_penalty_max 挤压层最大附加惩罚
     // @param restricted_penalty_max 限制层最大附加惩罚
+    // @param unknown_cost 未知盲区（255 / -1）的有限探索代价
     void setCostMap(
         int width, int height, float mapping, float originx, float originy,
         const uint8_t* data,
         float squeeze_penalty_max = 4.0f,
-        float restricted_penalty_max = 25.0f);
+        float restricted_penalty_max = 25.0f,
+        float unknown_cost = 18.0f);
 
     // @brief 设置掩码地图的层数，64 * numLayers层
     // @param num_layers 掩码层数，默认64 * 1层。

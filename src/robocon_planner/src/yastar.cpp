@@ -539,7 +539,8 @@ void YAstar::setCostMap(
     int width, int height, float mapping, float originx, float originy,
     const uint8_t* data,
     float squeeze_penalty_max,
-    float restricted_penalty_max) {
+    float restricted_penalty_max,
+    float unknown_cost) {
     if (width <= 0 || height <= 0 || mapping <= 0.0f || data == nullptr) {
         return;
     }
@@ -561,10 +562,14 @@ void YAstar::setCostMap(
     float* cost_ptr = costMap.data();
     float* occ_ptr = occMap.data();
     constexpr float INF = std::numeric_limits<float>::infinity();
+    const float safe_unknown_cost = std::max(1.0f, unknown_cost);
 
     for (size_t i = 0; i < total; ++i) {
         const uint8_t c = data[i];
-        if (c >= 253) {
+        if (c == 255) {
+            cost_ptr[i] = safe_unknown_cost;
+            occ_ptr[i] = 0.0f;
+        } else if (c >= 253) {
             cost_ptr[i] = INF;
             occ_ptr[i] = 1.0f;
         } else if (c >= 128) {

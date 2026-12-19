@@ -1,9 +1,13 @@
 #include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <filesystem>
+#include <fstream>
 #include <limits>
 #include <memory>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -57,10 +61,14 @@ public:
   {
     // 1. 话题与坐标系参数
     map_frame_ = this->declare_parameter<std::string>("map_frame", "map");
+    base_frame_ = this->declare_parameter<std::string>("base_frame", "base_link");
     cloud_topic_ = this->declare_parameter<std::string>("cloud_topic", "/livox/lidar");
     static_map_topic_ = this->declare_parameter<std::string>("static_map_topic", "/map");
     output_topic_ = this->declare_parameter<std::string>("output_topic", "/elevation_costmap");
     use_static_map_ = this->declare_parameter<bool>("use_static_map", true);
+    lethal_prior_yaml_ = this->declare_parameter<std::string>("lethal_prior_yaml", "");
+    mark_unknown_cells_ = this->declare_parameter<bool>("mark_unknown_cells", true);
+    footprint_clear_radius_ = this->declare_parameter<double>("footprint_clear_radius", 0.38);
 
     // 2. 栅格尺寸参数（0.05m 分辨率，20m x 20m 覆盖赛场）
     resolution_ = this->declare_parameter<double>("resolution", 0.05);
@@ -69,17 +77,20 @@ public:
     size_x_m_ = this->declare_parameter<double>("size_x", 20.0);
     size_y_m_ = this->declare_parameter<double>("size_y", 20.0);
 
-    // 3. 点云滤波参数（滤掉车身自遮挡盲区与 0.27m 以上限高横梁）
+    // 3. 点云滤波参数（V1.5：放宽高度范围以完整覆盖最高台阶顶面 0.36m 及沟壑底部，同时避开高处干扰）
     min_range_ = this->declare_parameter<double>("min_range", 0.36);
     max_range_ = this->declare_parameter<double>("max_range", 5.5);
-    z_min_ = this->declare_parameter<double>("z_min", -0.20);
-    z_max_ = this->declare_parameter<double>("z_max", 0.27);
+    cloud_min_z_ = this->declare_parameter<double>("cloud_min_z", -0.50);
+    cloud_max_z_ = this->declare_parameter<double>("cloud_max_z", 0.60);
 
-    // 4. 2.5D 高程地形判据参数
-    lethal_step_h_ = this->declare_parameter<double>("lethal_step_h", 0.14);
-    restrict_step_h_ = this->declare_parameter<double>("restrict_step_h", 0.035);
-    lethal_slope_deg_ = this->declare_parameter<double>("lethal_slope_deg", 35.0);
-    restrict_slope_deg_ = this->declare_parameter<double>("restrict_slope_deg", 15.0);
+    // 4. 2.5D 高程地形判据参数（V1.5：单向高差 + 5x5 平面拟合解耦台阶与斜坡）
+    step_free_max_ = this->declare_parameter<double>("step_free_max", 0.04);
+    step_lethal_min_ = this->declare_parameter<double>("step_lethal_min", 0.26);
+    slope_free_max_deg_ = this->declare_parameter<double>("slope_free_max_deg", 15.0);
+    slope_lethal_deg_ = this->declare_parameter<double>("slope_lethal_deg", 35.0);
+    slope_max_rmse_ = this->declare_parameter<double>("slope_max_rmse", 0.015);
+    min_plane_points_ = this->declare_parameter<int>("min_plane_points", 10);
+    plane_fit_max_nb_jump_ = this->declare_parameter<double>("plane_fit_max_nb_jump", 0.06);
     restrict_roughness_ = this->declare_parameter<double>("restrict_roughness", 0.025);
 
     // 5. 三层膨胀参数（0.60x0.34m 车身 + 0.03m padding，r_in=0.20m，R_inf=0.65m，k=3.5）
@@ -93,8 +104,14 @@ public:
     const size_t total_cells = static_cast<size_t>(width_ * height_);
 
     elev_grid_.resize(total_cells);
+    prior_lethal_.assign(total_cells, 0);
     static_lethal_.assign(total_cells, 0);
+    footprint_known_.assign(total_cells, 0);
     master_cost_.assign(total_cells, FREE_SPACE);
+
+    if (!lethal_prior_yaml_.empty()) {
+      loadLethalPriorYaml(lethal_prior_yaml_);
+    }
 
     buildInflationLUT();
 
@@ -121,8 +138,16 @@ public:
 
     RCLCPP_INFO(
       this->get_logger(),
-      "ElevationCostmapNode started: %dx%d @ %.3fm | r_in=%.2f, R_inf=%.2f, k=%.2f",
-      width_, height_, resolution_, inscribed_radius_, inflation_radius_, cost_scaling_factor_);
+      "ElevationCostmapNode V1.5 started: %dx%d @ %.3fm | use_static_map=%s | "
+      "mark_unknown_cells=%s | footprint_clear_radius=%.2f | lethal_prior_yaml=\"%s\" (%zu cells) | "
+      "cloud_z=[%.2f, %.2f] | step=[%.2f, %.2f] | slope=[%.1f, %.1f] deg "
+      "(rmse<=%.3f, min_pts=%d, nb_jump<%.2f) | r_in=%.2f, R_inf=%.2f, k=%.2f",
+      width_, height_, resolution_, use_static_map_ ? "true" : "false",
+      mark_unknown_cells_ ? "true" : "false", footprint_clear_radius_,
+      lethal_prior_yaml_.c_str(), prior_lethal_count_,
+      cloud_min_z_, cloud_max_z_, step_free_max_, step_lethal_min_,
+      slope_free_max_deg_, slope_lethal_deg_, slope_max_rmse_, min_plane_points_,
+      plane_fit_max_nb_jump_, inscribed_radius_, inflation_radius_, cost_scaling_factor_);
   }
 
 private:
@@ -153,6 +178,295 @@ private:
     gx = static_cast<int>(std::floor((wx - origin_x_) / resolution_));
     gy = static_cast<int>(std::floor((wy - origin_y_) / resolution_));
     return gx >= 0 && gx < width_ && gy >= 0 && gy < height_;
+  }
+
+  static std::string trimStr(const std::string & s)
+  {
+    size_t start = 0;
+    while (start < s.size() && std::isspace(static_cast<unsigned char>(s[start]))) {
+      ++start;
+    }
+    size_t end = s.size();
+    while (end > start && std::isspace(static_cast<unsigned char>(s[end - 1]))) {
+      --end;
+    }
+    std::string out = s.substr(start, end - start);
+    if (out.size() >= 2 &&
+      ((out.front() == '"' && out.back() == '"') ||
+      (out.front() == '\'' && out.back() == '\'')))
+    {
+      out = out.substr(1, out.size() - 2);
+    }
+    return out;
+  }
+
+  static bool nextPgmToken(std::istream & is, std::string & tok)
+  {
+    tok.clear();
+    char ch = 0;
+    while (is.get(ch)) {
+      if (std::isspace(static_cast<unsigned char>(ch))) {
+        continue;
+      }
+      if (ch == '#') {
+        std::string dummy;
+        std::getline(is, dummy);
+        continue;
+      }
+      tok.push_back(ch);
+      break;
+    }
+    if (tok.empty()) {
+      return false;
+    }
+    while (is.get(ch)) {
+      if (std::isspace(static_cast<unsigned char>(ch))) {
+        break;
+      }
+      if (ch == '#') {
+        std::string dummy;
+        std::getline(is, dummy);
+        break;
+      }
+      tok.push_back(ch);
+    }
+    return true;
+  }
+
+  void loadLethalPriorYaml(const std::string & yaml_path)
+  {
+    std::fill(prior_lethal_.begin(), prior_lethal_.end(), 0);
+    prior_lethal_count_ = 0;
+
+    std::ifstream yf(yaml_path);
+    if (!yf.is_open()) {
+      RCLCPP_WARN(this->get_logger(), "Failed to open lethal_prior_yaml: %s", yaml_path.c_str());
+      return;
+    }
+
+    std::string image_name;
+    double p_res = 0.0;
+    double p_ox = 0.0;
+    double p_oy = 0.0;
+    int negate = 0;
+    double occupied_thresh = 0.65;
+    bool in_origin_list = false;
+    int origin_idx = 0;
+
+    std::string line;
+    while (std::getline(yf, line)) {
+      const size_t hash_pos = line.find('#');
+      if (hash_pos != std::string::npos) {
+        line = line.substr(0, hash_pos);
+      }
+      const std::string trimmed = trimStr(line);
+      if (trimmed.empty()) {
+        continue;
+      }
+
+      if (in_origin_list) {
+        if (trimmed.front() == '-') {
+          const std::string val_str = trimStr(trimmed.substr(1));
+          try {
+            const double val = std::stod(val_str);
+            if (origin_idx == 0) {
+              p_ox = val;
+            } else if (origin_idx == 1) {
+              p_oy = val;
+            }
+            ++origin_idx;
+          } catch (...) {
+          }
+          continue;
+        }
+        in_origin_list = false;
+      }
+
+      const size_t colon_pos = trimmed.find(':');
+      if (colon_pos == std::string::npos) {
+        continue;
+      }
+      const std::string key = trimStr(trimmed.substr(0, colon_pos));
+      const std::string val = trimStr(trimmed.substr(colon_pos + 1));
+
+      if (key == "image") {
+        image_name = val;
+      } else if (key == "resolution") {
+        try {
+          p_res = std::stod(val);
+        } catch (...) {
+        }
+      } else if (key == "negate") {
+        try {
+          negate = std::stoi(val);
+        } catch (...) {
+        }
+      } else if (key == "occupied_thresh") {
+        try {
+          occupied_thresh = std::stod(val);
+        } catch (...) {
+        }
+      } else if (key == "origin") {
+        if (val.empty()) {
+          in_origin_list = true;
+          origin_idx = 0;
+        } else {
+          std::string cleaned = val;
+          std::replace(cleaned.begin(), cleaned.end(), '[', ' ');
+          std::replace(cleaned.begin(), cleaned.end(), ']', ' ');
+          std::replace(cleaned.begin(), cleaned.end(), ',', ' ');
+          std::istringstream iss(cleaned);
+          iss >> p_ox >> p_oy;
+        }
+      }
+    }
+
+    if (image_name.empty() || p_res <= 0.0) {
+      RCLCPP_WARN(
+        this->get_logger(),
+        "Invalid lethal_prior_yaml metadata (image=\"%s\", resolution=%.4f): %s",
+        image_name.c_str(), p_res, yaml_path.c_str());
+      return;
+    }
+
+    std::filesystem::path img_path(image_name);
+    if (img_path.is_relative()) {
+      img_path = std::filesystem::path(yaml_path).parent_path() / img_path;
+    }
+
+    std::ifstream pf(img_path, std::ios::binary);
+    if (!pf.is_open()) {
+      RCLCPP_WARN(
+        this->get_logger(), "Failed to open lethal prior PGM: %s", img_path.string().c_str());
+      return;
+    }
+
+    std::string magic;
+    std::string w_tok;
+    std::string h_tok;
+    std::string mv_tok;
+    if (!nextPgmToken(pf, magic) || !nextPgmToken(pf, w_tok) ||
+      !nextPgmToken(pf, h_tok) || !nextPgmToken(pf, mv_tok))
+    {
+      RCLCPP_WARN(
+        this->get_logger(), "Invalid PGM header in lethal prior map: %s",
+        img_path.string().c_str());
+      return;
+    }
+
+    const int pgm_w = std::stoi(w_tok);
+    const int pgm_h = std::stoi(h_tok);
+    const int maxval = std::stoi(mv_tok);
+    if (pgm_w <= 0 || pgm_h <= 0 || maxval <= 0 || (magic != "P5" && magic != "P2")) {
+      RCLCPP_WARN(
+        this->get_logger(), "Unsupported PGM format (%s %dx%d maxval=%d): %s",
+        magic.c_str(), pgm_w, pgm_h, maxval, img_path.string().c_str());
+      return;
+    }
+
+    const size_t pixel_count = static_cast<size_t>(pgm_w) * static_cast<size_t>(pgm_h);
+    std::vector<int> pixels(pixel_count, maxval);
+
+    if (magic == "P5") {
+      if (maxval <= 255) {
+        std::vector<uint8_t> raw(pixel_count, static_cast<uint8_t>(maxval));
+        pf.read(reinterpret_cast<char *>(raw.data()), static_cast<std::streamsize>(pixel_count));
+        if (static_cast<size_t>(pf.gcount()) != pixel_count) {
+          RCLCPP_WARN(
+            this->get_logger(), "Truncated P5 PGM data in %s", img_path.string().c_str());
+          return;
+        }
+        for (size_t i = 0; i < pixel_count; ++i) {
+          pixels[i] = static_cast<int>(raw[i]);
+        }
+      } else {
+        std::vector<uint8_t> raw(pixel_count * 2, 0);
+        pf.read(reinterpret_cast<char *>(raw.data()), static_cast<std::streamsize>(raw.size()));
+        if (static_cast<size_t>(pf.gcount()) != raw.size()) {
+          RCLCPP_WARN(
+            this->get_logger(), "Truncated 16-bit P5 PGM data in %s", img_path.string().c_str());
+          return;
+        }
+        for (size_t i = 0; i < pixel_count; ++i) {
+          pixels[i] = (static_cast<int>(raw[2 * i]) << 8) | static_cast<int>(raw[2 * i + 1]);
+        }
+      }
+    } else {
+      for (size_t i = 0; i < pixel_count; ++i) {
+        std::string v_tok;
+        if (!nextPgmToken(pf, v_tok)) {
+          RCLCPP_WARN(
+            this->get_logger(), "Truncated P2 PGM data in %s", img_path.string().c_str());
+          return;
+        }
+        pixels[i] = std::stoi(v_tok);
+      }
+    }
+
+    const double inv_max = 1.0 / static_cast<double>(maxval);
+    for (int py = 0; py < pgm_h; ++py) {
+      const int iy = pgm_h - 1 - py;
+      const double wy = p_oy + (static_cast<double>(iy) + 0.5) * p_res;
+      for (int px = 0; px < pgm_w; ++px) {
+        const int val = pixels[static_cast<size_t>(py) * static_cast<size_t>(pgm_w) +
+            static_cast<size_t>(px)];
+        const double occ = negate
+          ? (static_cast<double>(val) * inv_max)
+          : (static_cast<double>(maxval - val) * inv_max);
+        if (occ >= occupied_thresh) {
+          const double wx = p_ox + (static_cast<double>(px) + 0.5) * p_res;
+          int gx = 0;
+          int gy = 0;
+          if (worldToGrid(wx, wy, gx, gy)) {
+            const size_t idx = static_cast<size_t>(gy * width_ + gx);
+            if (!prior_lethal_[idx]) {
+              prior_lethal_[idx] = 1;
+              ++prior_lethal_count_;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  void clearRobotFootprint()
+  {
+    if (footprint_clear_radius_ <= 0.0) {
+      return;
+    }
+    geometry_msgs::msg::TransformStamped tf_base;
+    try {
+      tf_base = tf_buffer_->lookupTransform(map_frame_, base_frame_, tf2::TimePointZero);
+    } catch (const tf2::TransformException &) {
+      return;
+    }
+
+    const double cx = tf_base.transform.translation.x;
+    const double cy = tf_base.transform.translation.y;
+    const double r2 = footprint_clear_radius_ * footprint_clear_radius_;
+
+    const int gx_min = std::max(
+      0, static_cast<int>(std::floor((cx - footprint_clear_radius_ - origin_x_) / resolution_)));
+    const int gx_max = std::min(
+      width_ - 1,
+      static_cast<int>(std::floor((cx + footprint_clear_radius_ - origin_x_) / resolution_)));
+    const int gy_min = std::max(
+      0, static_cast<int>(std::floor((cy - footprint_clear_radius_ - origin_y_) / resolution_)));
+    const int gy_max = std::min(
+      height_ - 1,
+      static_cast<int>(std::floor((cy + footprint_clear_radius_ - origin_y_) / resolution_)));
+
+    for (int gy = gy_min; gy <= gy_max; ++gy) {
+      const double wy = origin_y_ + (static_cast<double>(gy) + 0.5) * resolution_;
+      const double dy = wy - cy;
+      for (int gx = gx_min; gx <= gx_max; ++gx) {
+        const double wx = origin_x_ + (static_cast<double>(gx) + 0.5) * resolution_;
+        const double dx = wx - cx;
+        if (dx * dx + dy * dy <= r2) {
+          footprint_known_[static_cast<size_t>(gy * width_ + gx)] = 1;
+        }
+      }
+    }
   }
 
   void staticMapCallback(const nav_msgs::msg::OccupancyGrid::SharedPtr msg)
@@ -219,7 +533,7 @@ private:
 
       const tf2::Vector3 p_map = rot * tf2::Vector3(px, py, pz) + trans;
       const float mz = static_cast<float>(p_map.z());
-      if (mz < z_min_ || mz > z_max_) {
+      if (mz < cloud_min_z_ || mz > cloud_max_z_) {
         continue;
       }
 
@@ -245,39 +559,47 @@ private:
         cell.mean_z += alpha * delta;
       }
     }
+
+    clearRobotFootprint();
   }
 
   void classifyTerrainCells()
   {
     std::fill(master_cost_.begin(), master_cost_.end(), FREE_SPACE);
 
-    const double lethal_tan = std::tan(lethal_slope_deg_ * kPi / 180.0);
-    const double restrict_tan = std::tan(restrict_slope_deg_ * kPi / 180.0);
+    const double slope_free_max_rad = slope_free_max_deg_ * kPi / 180.0;
+    const double slope_lethal_rad = slope_lethal_deg_ * kPi / 180.0;
 
-    static constexpr int kDx[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
-    static constexpr int kDy[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
-    const double diag_dist = resolution_ * std::sqrt(2.0);
+    static constexpr int kDx8[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
+    static constexpr int kDy8[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
 
     for (int y = 0; y < height_; ++y) {
       for (int x = 0; x < width_; ++x) {
         const size_t idx = static_cast<size_t>(y * width_ + x);
 
-        if (static_lethal_[idx]) {
+        if (prior_lethal_[idx] || static_lethal_[idx]) {
           master_cost_[idx] = LETHAL_OBSTACLE;
           continue;
         }
 
         const auto & cell = elev_grid_[idx];
         if (!cell.valid) {
+          if (footprint_known_[idx]) {
+            master_cost_[idx] = FREE_SPACE;
+          } else if (mark_unknown_cells_) {
+            master_cost_[idx] = NO_INFORMATION;
+          }
           continue;
         }
 
-        double max_step_h = static_cast<double>(cell.max_z - cell.min_z);
-        double max_slope_tan = 0.0;
+        const double cell_z = static_cast<double>(cell.mean_z);
 
+        // 1. 单向高差归属（仅较高格承担向上台阶，仅低洼格承担向下落差，防止吞噬狭窄平地）
+        double nb_z[8];
+        int nb_cnt = 0;
         for (int k = 0; k < 8; ++k) {
-          const int nx = x + kDx[k];
-          const int ny = y + kDy[k];
+          const int nx = x + kDx8[k];
+          const int ny = y + kDy8[k];
           if (nx < 0 || nx >= width_ || ny < 0 || ny >= height_) {
             continue;
           }
@@ -285,42 +607,215 @@ private:
           if (!nb.valid) {
             continue;
           }
-          const double dz = std::abs(static_cast<double>(cell.mean_z - nb.mean_z));
-          const double dist = (kDx[k] != 0 && kDy[k] != 0) ? diag_dist : resolution_;
-          max_step_h = std::max(max_step_h, dz);
-          max_slope_tan = std::max(max_slope_tan, dz / dist);
+          nb_z[nb_cnt++] = static_cast<double>(nb.mean_z);
+        }
+
+        double up_step = 0.0;
+        double down_drop = 0.0;
+        double min_nb_z = cell_z;
+        if (nb_cnt > 0) {
+          std::sort(nb_z, nb_z + nb_cnt);
+          min_nb_z = nb_z[0];
+          const double max_nb_z = nb_z[nb_cnt - 1];
+          const double median_nb_z = (nb_cnt % 2 == 1)
+            ? nb_z[nb_cnt / 2]
+            : 0.5 * (nb_z[nb_cnt / 2 - 1] + nb_z[nb_cnt / 2]);
+
+          up_step = std::max(0.0, cell_z - min_nb_z);
+          if (cell_z < -step_free_max_) {
+            down_drop = std::max(0.0, max_nb_z - cell_z);
+          } else {
+            down_drop = std::max(0.0, median_nb_z - cell_z);
+          }
         }
 
         const double variance = (cell.count > 1)
           ? static_cast<double>(cell.m2) / static_cast<double>(cell.count - 1)
           : 0.0;
         const double roughness = std::sqrt(std::max(0.0, variance));
+        const double cell_span = std::max(0.0, static_cast<double>(cell.max_z - cell.min_z));
 
-        if (max_step_h >= lethal_step_h_ || max_slope_tan >= lethal_tan) {
+        // 仅在非低平地面且样本充足时引入噪声补偿后的垂向跨度，防止 0.24m 台阶边缘因极值漂移误判 254
+        double step_h = std::max(up_step, down_drop);
+        if (cell.count >= 3 &&
+          (up_step >= 0.5 * step_free_max_ ||
+          down_drop >= 0.5 * step_free_max_ ||
+          roughness >= restrict_roughness_))
+        {
+          const double effective_span = (nb_cnt > 0)
+            ? std::max(0.0, static_cast<double>(cell.max_z) - min_nb_z - 0.015)
+            : std::max(0.0, cell_span - 0.03);
+          step_h = std::max(step_h, effective_span);
+        }
+
+        const double s_rough = (roughness > restrict_roughness_)
+          ? std::clamp(
+          (roughness - restrict_roughness_) / std::max(1e-3, restrict_roughness_ * 3.0), 0.0, 1.0)
+          : 0.0;
+
+        // 2. 分级判定：禁行台阶 -> 可通行限制层台阶（严禁被坡度抢跑覆盖为 254）
+        if (step_h >= step_lethal_min_) {
           master_cost_[idx] = LETHAL_OBSTACLE;
           continue;
         }
 
-        double s_step = 0.0;
-        if (max_step_h > restrict_step_h_) {
-          s_step = (max_step_h - restrict_step_h_) /
-            std::max(1e-3, lethal_step_h_ - restrict_step_h_);
-        }
-        double s_slope = 0.0;
-        if (max_slope_tan > restrict_tan) {
-          s_slope = (max_slope_tan - restrict_tan) /
-            std::max(1e-3, lethal_tan - restrict_tan);
-        }
-        double s_rough = 0.0;
-        if (roughness > restrict_roughness_) {
-          s_rough = (roughness - restrict_roughness_) / std::max(1e-3, restrict_roughness_ * 3.0);
+        if (step_h >= step_free_max_) {
+          const double s_step = std::clamp(
+            (step_h - step_free_max_) / std::max(1e-3, step_lethal_min_ - step_free_max_),
+            0.0, 1.0);
+          const double risk = std::clamp(s_step + 0.10 * s_rough, 0.0, 1.0);
+          const int c = RESTRICTED_MIN +
+            static_cast<int>(std::round(risk * (RESTRICTED_MAX - RESTRICTED_MIN)));
+          master_cost_[idx] = static_cast<uint8_t>(
+            std::clamp(c, static_cast<int>(RESTRICTED_MIN), static_cast<int>(RESTRICTED_MAX)));
+          continue;
         }
 
-        const double risk = std::clamp(0.5 * s_step + 0.35 * s_slope + 0.15 * s_rough, 0.0, 1.0);
+        // 3. 连续地面/斜坡区域：5x5 最小二乘平面拟合 + 残差与台阶断层/双峰守卫
+        double px[25];
+        double py[25];
+        double pz[25];
+        bool valid_5x5[5][5] = {};
+        double z_5x5[5][5] = {};
+        double min_z_5x5 = std::numeric_limits<double>::max();
+        double max_z_5x5 = std::numeric_limits<double>::lowest();
+        int n = 0;
+        double sum_x = 0.0;
+        double sum_y = 0.0;
+        double sum_z = 0.0;
+
+        for (int dy = -2; dy <= 2; ++dy) {
+          const int ny = y + dy;
+          if (ny < 0 || ny >= height_) {
+            continue;
+          }
+          for (int dx = -2; dx <= 2; ++dx) {
+            const int nx = x + dx;
+            if (nx < 0 || nx >= width_) {
+              continue;
+            }
+            const auto & nb = elev_grid_[static_cast<size_t>(ny * width_ + nx)];
+            if (!nb.valid) {
+              continue;
+            }
+            const double lx = static_cast<double>(dx) * resolution_;
+            const double ly = static_cast<double>(dy) * resolution_;
+            const double lz = static_cast<double>(nb.mean_z);
+            valid_5x5[dy + 2][dx + 2] = true;
+            z_5x5[dy + 2][dx + 2] = lz;
+            min_z_5x5 = std::min(min_z_5x5, lz);
+            max_z_5x5 = std::max(max_z_5x5, lz);
+            px[n] = lx;
+            py[n] = ly;
+            pz[n] = lz;
+            sum_x += lx;
+            sum_y += ly;
+            sum_z += lz;
+            ++n;
+          }
+        }
+
+        double s_slope = 0.0;
+        if (n >= min_plane_points_) {
+          // 台阶断层/双峰守卫：防止跨越台阶的 5x5 窗口拟合出伪陡坡并误判 254
+          bool is_step_vicinity = false;
+          const double span_5x5 = max_z_5x5 - min_z_5x5;
+          if (span_5x5 >= step_free_max_) {
+            // (a) 双峰分布判别：中间高度带 [0.30, 0.70] 内无有效栅格
+            const double mid_low = min_z_5x5 + 0.30 * span_5x5;
+            const double mid_high = min_z_5x5 + 0.70 * span_5x5;
+            int mid_count = 0;
+            for (int i = 0; i < n; ++i) {
+              if (pz[i] >= mid_low && pz[i] <= mid_high) {
+                ++mid_count;
+              }
+            }
+            if (mid_count == 0) {
+              is_step_vicinity = true;
+            }
+
+            // (b) 局部 8 邻域阶跃判别：任意相邻有效格高差 >= plane_fit_max_nb_jump_
+            if (!is_step_vicinity) {
+              static constexpr int kFwdDx[4] = {1, 0, 1, -1};
+              static constexpr int kFwdDy[4] = {0, 1, 1, 1};
+              for (int r = 0; r < 5 && !is_step_vicinity; ++r) {
+                for (int c = 0; c < 5 && !is_step_vicinity; ++c) {
+                  if (!valid_5x5[r][c]) {
+                    continue;
+                  }
+                  for (int k = 0; k < 4; ++k) {
+                    const int nr = r + kFwdDy[k];
+                    const int nc = c + kFwdDx[k];
+                    if (nr < 0 || nr >= 5 || nc < 0 || nc >= 5 || !valid_5x5[nr][nc]) {
+                      continue;
+                    }
+                    if (std::abs(z_5x5[r][c] - z_5x5[nr][nc]) >= plane_fit_max_nb_jump_) {
+                      is_step_vicinity = true;
+                      break;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          if (!is_step_vicinity) {
+            const double inv_n = 1.0 / static_cast<double>(n);
+            const double mean_x = sum_x * inv_n;
+            const double mean_y = sum_y * inv_n;
+            const double mean_z = sum_z * inv_n;
+
+            double sxx = 0.0;
+            double sxy = 0.0;
+            double syy = 0.0;
+            double sxz = 0.0;
+            double syz = 0.0;
+            for (int i = 0; i < n; ++i) {
+              const double ux = px[i] - mean_x;
+              const double uy = py[i] - mean_y;
+              const double uz = pz[i] - mean_z;
+              sxx += ux * ux;
+              sxy += ux * uy;
+              syy += uy * uy;
+              sxz += ux * uz;
+              syz += uy * uz;
+            }
+
+            const double det = sxx * syy - sxy * sxy;
+            if (det > 1e-10) {
+              const double a = (syy * sxz - sxy * syz) / det;
+              const double b = (-sxy * sxz + sxx * syz) / det;
+
+              double sse = 0.0;
+              for (int i = 0; i < n; ++i) {
+                const double err = (pz[i] - mean_z) - (a * (px[i] - mean_x) + b * (py[i] - mean_y));
+                sse += err * err;
+              }
+              const double plane_rmse = std::sqrt(sse * inv_n);
+              const double slope_rad = std::atan(std::hypot(a, b));
+
+              if (plane_rmse <= slope_max_rmse_) {
+                if (slope_rad >= slope_lethal_rad) {
+                  master_cost_[idx] = LETHAL_OBSTACLE;
+                  continue;
+                }
+                if (slope_rad > slope_free_max_rad) {
+                  s_slope = std::clamp(
+                    (slope_rad - slope_free_max_rad) /
+                    std::max(1e-3, slope_lethal_rad - slope_free_max_rad),
+                    0.0, 1.0);
+                }
+              }
+            }
+          }
+        }
+
+        const double risk = std::clamp(s_slope + 0.5 * s_rough, 0.0, 1.0);
         if (risk > 0.0) {
           const int c = RESTRICTED_MIN +
             static_cast<int>(std::round(risk * (RESTRICTED_MAX - RESTRICTED_MIN)));
-          master_cost_[idx] = static_cast<uint8_t>(std::clamp(c, int(RESTRICTED_MIN), int(RESTRICTED_MAX)));
+          master_cost_[idx] = static_cast<uint8_t>(
+            std::clamp(c, static_cast<int>(RESTRICTED_MIN), static_cast<int>(RESTRICTED_MAX)));
         }
       }
     }
@@ -353,7 +848,16 @@ private:
           continue;
         }
 
-        master_cost_[idx] = std::max(master_cost_[idx], inf_cost);
+        const uint8_t terrain = master_cost_[idx];
+        if (terrain == LETHAL_OBSTACLE) {
+          master_cost_[idx] = LETHAL_OBSTACLE;
+        } else if (terrain == NO_INFORMATION) {
+          if (inf_cost > FREE_SPACE) {
+            master_cost_[idx] = inf_cost;
+          }
+        } else {
+          master_cost_[idx] = std::max(terrain, inf_cost);
+        }
 
         for (int k = 0; k < 4; ++k) {
           const int nx = node.x + kDx4[k];
@@ -393,6 +897,7 @@ private:
 
   void updateAndPublish()
   {
+    clearRobotFootprint();
     classifyTerrainCells();
     inflateThreeLayers();
 
@@ -415,17 +920,26 @@ private:
     costmap_pub_->publish(grid);
   }
 
-  std::string map_frame_, cloud_topic_, static_map_topic_, output_topic_;
+  std::string map_frame_, base_frame_, cloud_topic_, static_map_topic_, output_topic_;
+  std::string lethal_prior_yaml_;
   bool use_static_map_;
+  bool mark_unknown_cells_;
+  double footprint_clear_radius_;
+  size_t prior_lethal_count_{0};
   double resolution_, origin_x_, origin_y_, size_x_m_, size_y_m_;
-  double min_range_, max_range_, z_min_, z_max_;
-  double lethal_step_h_, restrict_step_h_, lethal_slope_deg_, restrict_slope_deg_, restrict_roughness_;
+  double min_range_, max_range_, cloud_min_z_, cloud_max_z_;
+  double step_free_max_, step_lethal_min_;
+  double slope_free_max_deg_, slope_lethal_deg_, slope_max_rmse_, plane_fit_max_nb_jump_;
+  int min_plane_points_;
+  double restrict_roughness_;
   double inscribed_radius_, inflation_radius_, cost_scaling_factor_, publish_rate_hz_;
 
   int width_{0}, height_{0};
   int cell_inf_radius_{0}, max_dist_sq_{0};
   std::vector<ElevationCell> elev_grid_;
+  std::vector<uint8_t> prior_lethal_;
   std::vector<uint8_t> static_lethal_;
+  std::vector<uint8_t> footprint_known_;
   std::vector<uint8_t> master_cost_;
   std::vector<uint8_t> cached_cost_;
 

@@ -38,6 +38,7 @@ public:
     raw_path_topic_ = this->declare_parameter<std::string>("raw_path_topic", "/global_path_raw");
 
     allow_unknown_ = this->declare_parameter<bool>("allow_unknown", true);
+    unknown_cost_ = this->declare_parameter<double>("unknown_cost", 18.0);
     squeeze_penalty_max_ = this->declare_parameter<double>("squeeze_penalty_max", 4.0);
     restricted_penalty_max_ = this->declare_parameter<double>("restricted_penalty_max", 25.0);
     enable_simplify_ = this->declare_parameter<bool>("enable_simplify", true);
@@ -62,9 +63,10 @@ public:
 
     RCLCPP_INFO(
       this->get_logger(),
-      "GlobalPlannerNode started | costmap=%s | goal=%s | path=%s | raw_path=%s | simplify=%s (max_cost=%.2f, step=%.2fm)",
+      "GlobalPlannerNode started | costmap=%s | goal=%s | path=%s | raw_path=%s | "
+      "unknown_cost=%.2f | simplify=%s (max_cost=%.2f, step=%.2fm)",
       costmap_topic_.c_str(), goal_topic_.c_str(), path_topic_.c_str(), raw_path_topic_.c_str(),
-      enable_simplify_ ? "on" : "off", simplify_max_cost_, densify_step_);
+      unknown_cost_, enable_simplify_ ? "on" : "off", simplify_max_cost_, densify_step_);
   }
 
 private:
@@ -98,7 +100,7 @@ private:
       } else if (v == 0) {
         cost_buffer_[i] = 0;
       } else if (v < 0) {
-        cost_buffer_[i] = allow_unknown_ ? 0 : 254;
+        cost_buffer_[i] = 255;
       } else {
         const long mapped = std::lround(1.0 + (static_cast<double>(v) - 1.0) * 251.0 / 97.0);
         cost_buffer_[i] = static_cast<uint8_t>(std::clamp(mapped, 1L, 252L));
@@ -112,7 +114,8 @@ private:
       width, height, resolution, origin_x, origin_y,
       cost_buffer_.data(),
       static_cast<float>(squeeze_penalty_max_),
-      static_cast<float>(restricted_penalty_max_));
+      static_cast<float>(restricted_penalty_max_),
+      static_cast<float>(unknown_cost_));
 
     has_costmap_ = true;
   }
@@ -296,6 +299,7 @@ private:
   std::string raw_path_topic_;
 
   bool allow_unknown_{true};
+  double unknown_cost_{18.0};
   double squeeze_penalty_max_{4.0};
   double restricted_penalty_max_{25.0};
   bool enable_simplify_{true};
