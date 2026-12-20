@@ -53,6 +53,20 @@ struct InflationNode
   int src_y;
 };
 
+struct RestrictedOffset
+{
+  int dx;
+  int dy;
+  double weight;
+};
+
+struct RestrictedSource
+{
+  int x;
+  int y;
+  uint8_t cost;
+};
+
 class ElevationCostmapNode : public rclcpp::Node
 {
 public:
@@ -99,6 +113,16 @@ public:
     cost_scaling_factor_ = this->declare_parameter<double>("cost_scaling_factor", 3.5);
     publish_rate_hz_ = this->declare_parameter<double>("publish_rate", 5.0);
 
+    // 6. V1.6 精修参数（孤立致命噪点剔除、限制层闭运算、限制层轻度膨胀、温和高度底色）
+    min_lethal_cluster_cells_ = this->declare_parameter<int>("min_lethal_cluster_cells", 3);
+    enable_restricted_closing_ = this->declare_parameter<bool>("enable_restricted_closing", true);
+    restricted_inflation_radius_ = this->declare_parameter<double>("restricted_inflation_radius", 0.15);
+    enable_elevation_base_cost_ = this->declare_parameter<bool>("enable_elevation_base_cost", true);
+    base_elev_min_ = this->declare_parameter<double>("base_elev_min", 0.06);
+    base_elev_max_ = this->declare_parameter<double>("base_elev_max", 0.36);
+    base_elev_cost_min_ = this->declare_parameter<int>("base_elev_cost_min", 25);
+    base_elev_cost_max_ = this->declare_parameter<int>("base_elev_cost_max", 85);
+
     width_ = static_cast<int>(std::ceil(size_x_m_ / resolution_));
     height_ = static_cast<int>(std::ceil(size_y_m_ / resolution_));
     const size_t total_cells = static_cast<size_t>(width_ * height_);
@@ -138,16 +162,21 @@ public:
 
     RCLCPP_INFO(
       this->get_logger(),
-      "ElevationCostmapNode V1.5 started: %dx%d @ %.3fm | use_static_map=%s | "
+      "ElevationCostmapNode V1.6 started: %dx%d @ %.3fm | use_static_map=%s | "
       "mark_unknown_cells=%s | footprint_clear_radius=%.2f | lethal_prior_yaml=\"%s\" (%zu cells) | "
       "cloud_z=[%.2f, %.2f] | step=[%.2f, %.2f] | slope=[%.1f, %.1f] deg "
-      "(rmse<=%.3f, min_pts=%d, nb_jump<%.2f) | r_in=%.2f, R_inf=%.2f, k=%.2f",
+      "(rmse<=%.3f, min_pts=%d, nb_jump<%.2f) | r_in=%.2f, R_inf=%.2f, k=%.2f | "
+      "min_lethal_cluster=%d | restricted_closing=%s | restricted_inf_r=%.2f | "
+      "elev_base_cost=%s (base_elev=[%.2f, %.2f], base_cost=[%d, %d])",
       width_, height_, resolution_, use_static_map_ ? "true" : "false",
       mark_unknown_cells_ ? "true" : "false", footprint_clear_radius_,
       lethal_prior_yaml_.c_str(), prior_lethal_count_,
       cloud_min_z_, cloud_max_z_, step_free_max_, step_lethal_min_,
       slope_free_max_deg_, slope_lethal_deg_, slope_max_rmse_, min_plane_points_,
-      plane_fit_max_nb_jump_, inscribed_radius_, inflation_radius_, cost_scaling_factor_);
+      plane_fit_max_nb_jump_, inscribed_radius_, inflation_radius_, cost_scaling_factor_,
+      min_lethal_cluster_cells_, enable_restricted_closing_ ? "true" : "false",
+      restricted_inflation_radius_, enable_elevation_base_cost_ ? "true" : "false",
+      base_elev_min_, base_elev_max_, base_elev_cost_min_, base_elev_cost_max_);
   }
 
 private:
@@ -169,6 +198,20 @@ private:
         cached_cost_[d2] = static_cast<uint8_t>(std::clamp(c, 1, 252));
       } else {
         cached_cost_[d2] = FREE_SPACE;
+      }
+    }
+
+    restricted_kernel_.clear();
+    if (restricted_inflation_radius_ > 0.0) {
+      const int r_cells = static_cast<int>(std::ceil(restricted_inflation_radius_ / resolution_));
+      for (int dy = -r_cells; dy <= r_cells; ++dy) {
+        for (int dx = -r_cells; dx <= r_cells; ++dx) {
+          const double dist =
+            std::hypot(static_cast<double>(dx), static_cast<double>(dy)) * resolution_;
+          if (dist > 0.0 && dist < restricted_inflation_radius_) {
+            restricted_kernel_.push_back({dx, dy, 1.0 - dist / restricted_inflation_radius_});
+          }
+        }
       }
     }
   }
@@ -817,6 +860,140 @@ private:
           master_cost_[idx] = static_cast<uint8_t>(
             std::clamp(c, static_cast<int>(RESTRICTED_MIN), static_cast<int>(RESTRICTED_MAX)));
         }
+
+        // 4. 温和高度底色（仅对已扫描非禁行栅格，严格 < 128，不掩盖边缘层次与墙体斥力谷底）
+        if (enable_elevation_base_cost_ &&
+          master_cost_[idx] < INSCRIBED_OBSTACLE &&
+          cell_z > base_elev_min_)
+        {
+          const double t = std::clamp(
+            (cell_z - base_elev_min_) / std::max(1e-3, base_elev_max_ - base_elev_min_),
+            0.0, 1.0);
+          const int c_min = std::clamp(base_elev_cost_min_, 0, 127);
+          const int c_max = std::clamp(base_elev_cost_max_, c_min, 127);
+          const int base_cost = std::clamp<int>(
+            static_cast<int>(std::lround(c_min + t * (c_max - c_min))), 0, 127);
+          master_cost_[idx] = std::max(master_cost_[idx], static_cast<uint8_t>(base_cost));
+        }
+      }
+    }
+  }
+
+  void filterAndCloseTerrain()
+  {
+    const size_t total = static_cast<size_t>(width_ * height_);
+
+    // 1. 在线孤立 254 噪点剔除（严格豁免先验/静态致命格）
+    if (min_lethal_cluster_cells_ > 1) {
+      const std::vector<uint8_t> snap = master_cost_;
+      for (int y = 0; y < height_; ++y) {
+        for (int x = 0; x < width_; ++x) {
+          const size_t idx = static_cast<size_t>(y * width_ + x);
+          if (snap[idx] != LETHAL_OBSTACLE) {
+            continue;
+          }
+          if (prior_lethal_[idx] || static_lethal_[idx]) {
+            continue;
+          }
+          int lethal_cnt = 0;
+          for (int dy = -1; dy <= 1; ++dy) {
+            const int ny = y + dy;
+            if (ny < 0 || ny >= height_) {
+              continue;
+            }
+            for (int dx = -1; dx <= 1; ++dx) {
+              const int nx = x + dx;
+              if (nx < 0 || nx >= width_) {
+                continue;
+              }
+              if (snap[static_cast<size_t>(ny * width_ + nx)] == LETHAL_OBSTACLE) {
+                ++lethal_cnt;
+              }
+            }
+          }
+          if (lethal_cnt < min_lethal_cluster_cells_) {
+            master_cost_[idx] = 200;
+          }
+        }
+      }
+    }
+
+    // 2. 限制层 3x3 8邻域形态学闭运算（先膨胀 1 格再腐蚀 1 格，修补 1 格断点）
+    if (enable_restricted_closing_) {
+      const std::vector<uint8_t> orig_cost = master_cost_;
+      std::vector<uint8_t> dilated(total, 0);
+
+      for (int y = 0; y < height_; ++y) {
+        for (int x = 0; x < width_; ++x) {
+          bool any = false;
+          for (int dy = -1; dy <= 1 && !any; ++dy) {
+            const int ny = y + dy;
+            if (ny < 0 || ny >= height_) {
+              continue;
+            }
+            for (int dx = -1; dx <= 1; ++dx) {
+              const int nx = x + dx;
+              if (nx < 0 || nx >= width_) {
+                continue;
+              }
+              const uint8_t c = orig_cost[static_cast<size_t>(ny * width_ + nx)];
+              if (c >= RESTRICTED_MIN && c <= RESTRICTED_MAX) {
+                any = true;
+                break;
+              }
+            }
+          }
+          if (any) {
+            dilated[static_cast<size_t>(y * width_ + x)] = 1;
+          }
+        }
+      }
+
+      for (int y = 0; y < height_; ++y) {
+        for (int x = 0; x < width_; ++x) {
+          const size_t idx = static_cast<size_t>(y * width_ + x);
+          if (orig_cost[idx] >= RESTRICTED_MIN) {
+            continue;
+          }
+          bool all_set = true;
+          for (int dy = -1; dy <= 1 && all_set; ++dy) {
+            const int ny = y + dy;
+            if (ny < 0 || ny >= height_) {
+              all_set = false;
+              break;
+            }
+            for (int dx = -1; dx <= 1; ++dx) {
+              const int nx = x + dx;
+              if (nx < 0 || nx >= width_ ||
+                !dilated[static_cast<size_t>(ny * width_ + nx)])
+              {
+                all_set = false;
+                break;
+              }
+            }
+          }
+          if (all_set) {
+            int sum = 0;
+            int cnt = 0;
+            for (int dy = -1; dy <= 1; ++dy) {
+              const int ny = y + dy;
+              for (int dx = -1; dx <= 1; ++dx) {
+                const int nx = x + dx;
+                const uint8_t c = orig_cost[static_cast<size_t>(ny * width_ + nx)];
+                if (c >= RESTRICTED_MIN && c <= RESTRICTED_MAX) {
+                  sum += static_cast<int>(c);
+                  ++cnt;
+                }
+              }
+            }
+            if (cnt > 0) {
+              const int avg = static_cast<int>(
+                std::lround(static_cast<double>(sum) / static_cast<double>(cnt)));
+              master_cost_[idx] = static_cast<uint8_t>(
+                std::clamp(avg, static_cast<int>(RESTRICTED_MIN), static_cast<int>(RESTRICTED_MAX)));
+            }
+          }
+        }
       }
     }
   }
@@ -824,6 +1001,20 @@ private:
   void inflateThreeLayers()
   {
     const size_t total = static_cast<size_t>(width_ * height_);
+
+    // 在 254 膨胀修改 master_cost_ 之前记录闭运算后的限制层源格，避免对墙体挤压光晕二次膨胀
+    std::vector<RestrictedSource> restricted_sources;
+    if (!restricted_kernel_.empty()) {
+      for (int y = 0; y < height_; ++y) {
+        for (int x = 0; x < width_; ++x) {
+          const uint8_t c = master_cost_[static_cast<size_t>(y * width_ + x)];
+          if (c >= RESTRICTED_MIN && c <= RESTRICTED_MAX) {
+            restricted_sources.push_back({x, y, c});
+          }
+        }
+      }
+    }
+
     std::vector<int> best_dist_sq(total, max_dist_sq_ + 1);
     std::vector<std::vector<InflationNode>> buckets(static_cast<size_t>(max_dist_sq_ + 1));
 
@@ -876,6 +1067,35 @@ private:
         }
       }
     }
+
+    // 限制层轻度线性衰减安全膨胀（严禁生成 253 / 254，正确处理 255 未知格）
+    if (!restricted_kernel_.empty()) {
+      for (const auto & src : restricted_sources) {
+        for (const auto & off : restricted_kernel_) {
+          const int nx = src.x + off.dx;
+          const int ny = src.y + off.dy;
+          if (nx < 0 || nx >= width_ || ny < 0 || ny >= height_) {
+            continue;
+          }
+          const int sc = std::clamp<int>(
+            static_cast<int>(std::lround(static_cast<double>(src.cost) * off.weight)),
+            0, static_cast<int>(RESTRICTED_MAX));
+          if (sc <= 0) {
+            continue;
+          }
+          const size_t nidx = static_cast<size_t>(ny * width_ + nx);
+          const uint8_t cur = master_cost_[nidx];
+          if (cur == LETHAL_OBSTACLE || cur == INSCRIBED_OBSTACLE) {
+            continue;
+          }
+          if (cur == NO_INFORMATION) {
+            master_cost_[nidx] = static_cast<uint8_t>(sc);
+          } else {
+            master_cost_[nidx] = std::max(cur, static_cast<uint8_t>(sc));
+          }
+        }
+      }
+    }
   }
 
   static inline int8_t costToOccupancy(uint8_t cost)
@@ -899,6 +1119,7 @@ private:
   {
     clearRobotFootprint();
     classifyTerrainCells();
+    filterAndCloseTerrain();
     inflateThreeLayers();
 
     nav_msgs::msg::OccupancyGrid grid;
@@ -933,6 +1154,12 @@ private:
   int min_plane_points_;
   double restrict_roughness_;
   double inscribed_radius_, inflation_radius_, cost_scaling_factor_, publish_rate_hz_;
+  int min_lethal_cluster_cells_;
+  bool enable_restricted_closing_;
+  double restricted_inflation_radius_;
+  bool enable_elevation_base_cost_;
+  double base_elev_min_, base_elev_max_;
+  int base_elev_cost_min_, base_elev_cost_max_;
 
   int width_{0}, height_{0};
   int cell_inf_radius_{0}, max_dist_sq_{0};
@@ -942,6 +1169,7 @@ private:
   std::vector<uint8_t> footprint_known_;
   std::vector<uint8_t> master_cost_;
   std::vector<uint8_t> cached_cost_;
+  std::vector<RestrictedOffset> restricted_kernel_;
 
   std::unique_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
