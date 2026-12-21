@@ -1,56 +1,99 @@
 waypoints:
-  - name: "start_exit"
-    x: 0.60
-    y: 0.40
-    yaw: 0.20
-    action_mode: "NORMAL"
-    dwell_sec: 0.3
-    timeout_sec: 30.0
-
-  - name: "east_mid"
-    x: 2.95
-    y: 1.20
-    yaw: -0.79
+  - name: "slalom_north_entry"
+    type: "YASTAR"
+    x: 6.00
+    y: 0.25
+    yaw: -0.68
     action_mode: "NORMAL"
     dwell_sec: 0.5
-    timeout_sec: 35.0
-
-  - name: "slalom_entry"
-    x: 2.90
-    y: -1.35
-    yaw: -0.30
-    action_mode: "SLALOM"
-    dwell_sec: 0.5
-    timeout_sec: 35.0
-
-  - name: "slalom_turn"
-    x: 5.15
-    y: -0.85
-    yaw: 2.60
-    action_mode: "SLALOM"
-    dwell_sec: 0.5
-    timeout_sec: 35.0
-
-  - name: "west_corridor"
-    x: -2.20
-    y: 0.00
-    yaw: 3.1416
-    action_mode: "NORMAL"
-    dwell_sec: 0.3
     timeout_sec: 45.0
+    profile:
+      xy_tol: 0.06
+      yaw_tol: 0.08
+      goal_yaw_align: 1
+      ignore_guard: 0
+      allow_replan: 1
 
-  - name: "stairs_approach"
-    x: -3.60
-    y: -1.00
+  - name: "slalom_s_curve"
+    type: "LOCAL_SPLINE"
+    x: 2.85
+    y: -2.00
+    yaw: -2.27
+    action_mode: "SLALOM"
+    dwell_sec: 0.5
+    timeout_sec: 90.0
+    points:
+      - [6.00, 0.25]
+      - [6.50, -0.20]
+      - [6.00, -0.65]
+      - [5.50, -1.10]
+      - [6.00, -1.55]
+      - [6.48, -1.96]
+      - [6.32, -2.32]
+      - [5.88, -2.46]
+      - [5.55, -2.00]
+      - [5.10, -1.50]
+      - [4.65, -2.00]
+      - [4.20, -2.50]
+      - [3.75, -2.00]
+      - [3.30, -1.50]
+      - [2.85, -2.00]
+    profile:
+      max_vx: 0.28
+      restricted_vx: 0.28
+      max_wz: 1.55
+      lookahead_dist: 0.16
+      stanley_k: 1.15
+      xy_tol: 0.08
+      goal_yaw_align: 0
+      ignore_guard: 1
+      allow_replan: 0
+
+  - name: "limit_frame_east_align"
+    type: "YASTAR"
+    x: 2.05
+    y: -2.02
     yaw: 3.1416
-    action_mode: "STAIR_READY"
+    action_mode: "LOW_CRAWL"
     dwell_sec: 1.0
-    timeout_sec: 35.0
+    timeout_sec: 30.0
+    profile:
+      max_vx: 0.28
+      xy_tol: 0.05
+      yaw_tol: 0.05
+      goal_yaw_align: 1
+      ignore_guard: 0
+      allow_replan: 1
 
-  - name: "return_home"
+  - name: "limit_frame_cross"
+    type: "LOCAL_STRAIGHT"
+    x: -0.15
+    y: -2.02
+    yaw: 3.1416
+    action_mode: "LOW_CRAWL"
+    dwell_sec: 0.5
+    timeout_sec: 25.0
+    points:
+      - [2.05, -2.02]
+      - [1.00, -2.02]
+      - [-0.15, -2.02]
+    profile:
+      max_vx: 0.22
+      lookahead_dist: 0.25
+      stanley_k: 2.0
+      xy_tol: 0.08
+      goal_yaw_align: 0
+      ignore_guard: 1
+      allow_replan: 0
+
+  - name: "return_center"
+    type: "YASTAR"
     x: 0.00
     y: 0.00
     yaw: 0.00
     action_mode: "NORMAL"
     dwell_sec: 0.5
-    timeout_sec: 45.0
+    timeout_sec: 35.0
+    profile:
+      ignore_guard: 0
+      allow_replan: 1

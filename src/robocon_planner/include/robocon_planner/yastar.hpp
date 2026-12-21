@@ -284,14 +284,17 @@ protected:
         explicit Node(int) : Node() {}
     };
 
-    // 比较节点的优先级（cost total）
-    struct CompareNode {
-        const TMatrix<Node>& cpMap;
-        CompareNode(const TMatrix<Node>& _cpMap, std::_Placeholder<1>)
-            : cpMap(_cpMap) {}
-
-        bool operator()(const size_t& index, const size_t& index2) const {
-            return cpMap.data()[index].getCostTotal() > cpMap.data()[index2].getCostTotal();
+    // 不可变优先队列条目，避免原地修改 nodeMap 导致堆序破坏
+    struct OpenEntry {
+        float f;
+        float g;
+        size_t index;
+        bool operator>(const OpenEntry& other) const {
+            if (f != other.f) {
+                return f > other.f;
+            }
+            // 等价代价下优先展开 g 更大（更接近终点）的节点，路径更直且扩展更快
+            return g < other.g;
         }
     };
 
@@ -318,6 +321,9 @@ protected:
 
     // @brief 检查是否在障碍物中，无越界安全检查！
     [[nodiscard]] bool isInObstacle(int index) const;
+
+    // @brief 无锁版本重置节点图
+    void resetUnlocked();
 
     // @brief 无锁版本沿线段最大代价检查
     [[nodiscard]] bool lineExceedsCostUnlocked(const Eigen::Vector2f& p1, const Eigen::Vector2f& p2, float max_cost) const;

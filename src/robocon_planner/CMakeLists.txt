@@ -67,6 +67,7 @@ ament_target_dependencies(mission_manager_node
   nav_msgs
   visualization_msgs
   tf2
+  tf2_ros
 )
 
 install(TARGETS yastar global_planner_node path_follower_node mission_manager_node

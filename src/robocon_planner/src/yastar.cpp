@@ -894,18 +894,25 @@ void YAstar::initCostMap(bool sparse) {
 }
 
 std::vector<Eigen::Vector2f> YAstar::search(Eigen::Vector2f start, Eigen::Vector2f end) {
+    if (!externalCostMap_ && !resetedCostMap) {
+        bool need_init = false;
+        {
+            std::lock_guard<std::mutex> locker(mapLocker);
+            need_init = (occMap.rows() > 0 && occMap.cols() > 0 && mapping > 0.0f && !externalCostMap_ && !resetedCostMap);
+        }
+        if (need_init) {
+            initCostMap();
+        }
+    }
+
+    std::lock_guard<std::mutex> locker(mapLocker);
     if (occMap.rows() <= 0 || occMap.cols() <= 0 || mapping <= 0.0f) {
         std::cout << "\033[33mError: map is empty! return start point only\033[0m" << std::endl;
         return {start};
     }
     if (!reseted) {
-        reset();
+        resetUnlocked();
     }
-    if (!externalCostMap_ && !resetedCostMap) {
-        initCostMap();
-    }
-
-    std::lock_guard<std::mutex> locker(mapLocker);
     reseted = false;
     if (!externalCostMap_) {
         resetedCostMap = false;
@@ -929,21 +936,25 @@ std::vector<Eigen::Vector2f> YAstar::search(Eigen::Vector2f start, Eigen::Vector
         return {start};
     }
 
-    std::priority_queue<size_t, std::vector<size_t>, CompareNode> openList(CompareNode(nodeMap, std::placeholders::_1));
-    Node startNode(0.f, std::hypotf(static_cast<float>(startx - endx), static_cast<float>(starty - endy)), -1);
+    std::priority_queue<OpenEntry, std::vector<OpenEntry>, std::greater<OpenEntry>> openList;
+    const float start_h = std::hypotf(static_cast<float>(startx - endx), static_cast<float>(starty - endy));
+    Node startNode(0.f, start_h, -1);
     nodeMap(starty, startx) = startNode;
-    openList.push(static_cast<size_t>(starty) * static_cast<size_t>(nodeMap.cols()) + static_cast<size_t>(startx));
+    const size_t start_idx =
+        static_cast<size_t>(starty) * static_cast<size_t>(nodeMap.cols()) + static_cast<size_t>(startx);
+    openList.push(OpenEntry{start_h, 0.f, start_idx});
 
     const int cols = static_cast<int>(nodeMap.cols());
     const int rows = static_cast<int>(nodeMap.rows());
 
     while (!openList.empty()) {
-        int index = static_cast<int>(openList.top());
+        const OpenEntry top = openList.top();
         openList.pop();
+        int index = static_cast<int>(top.index);
         int y = index / cols;
         int x = index % cols;
 
-        if (nodeMap(y, x).closed) {
+        if (nodeMap(y, x).closed || top.g > nodeMap(y, x).cost + 1e-5f) {
             continue;
         }
 
@@ -988,7 +999,7 @@ std::vector<Eigen::Vector2f> YAstar::search(Eigen::Vector2f start, Eigen::Vector
                         const auto dely = static_cast<float>(ny - endy);
                         nd.estim = std::hypotf(delx, dely);
                         nd.parent = index;
-                        openList.push(nindex);
+                        openList.push(OpenEntry{nd.cost + nd.estim, newCost, nindex});
                     }
                 }
             }
@@ -1105,12 +1116,16 @@ bool YAstar::isInObstacle(int index) const {
     return isInObstacle(x, y);
 }
 
-void YAstar::reset() {
-    std::lock_guard<std::mutex> locker(mapLocker);
+void YAstar::resetUnlocked() {
     nodeMap = nodeMap.unaryExpr([](const Node&) {
         return Node::zero();
     });
     reseted = true;
+}
+
+void YAstar::reset() {
+    std::lock_guard<std::mutex> locker(mapLocker);
+    resetUnlocked();
 }
 
 void YAstar::resetMask() {

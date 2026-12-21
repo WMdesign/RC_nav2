@@ -1,0 +1,56 @@
+waypoints:
+  - name: "start_exit"
+    x: 0.60
+    y: 0.40
+    yaw: 0.20
+    action_mode: "NORMAL"
+    dwell_sec: 0.3
+    timeout_sec: 30.0
+
+  - name: "east_mid"
+    x: 2.95
+    y: 1.20
+    yaw: -0.79
+    action_mode: "NORMAL"
+    dwell_sec: 0.5
+    timeout_sec: 35.0
+
+  - name: "slalom_entry"
+    x: 2.90
+    y: -1.35
+    yaw: -0.30
+    action_mode: "SLALOM"
+    dwell_sec: 0.5
+    timeout_sec: 35.0
+
+  - name: "slalom_turn"
+    x: 5.15
+    y: -0.85
+    yaw: 2.60
+    action_mode: "SLALOM"
+    dwell_sec: 0.5
+    timeout_sec: 35.0
+
+  - name: "west_corridor"
+    x: -2.20
+    y: 0.00
+    yaw: 3.1416
+    action_mode: "NORMAL"
+    dwell_sec: 0.3
+    timeout_sec: 45.0
+
+  - name: "stairs_approach"
+    x: -3.60
+    y: -1.00
+    yaw: 3.1416
+    action_mode: "STAIR_READY"
+    dwell_sec: 1.0
+    timeout_sec: 35.0
+
+  - name: "return_home"
+    x: 0.00
+    y: 0.00
+    yaw: 0.00
+    action_mode: "NORMAL"
+    dwell_sec: 0.5
+    timeout_sec: 45.0
