@@ -11,6 +11,10 @@ find_package(nav_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
+find_package(visualization_msgs REQUIRED)
+find_package(yaml-cpp REQUIRED)
 find_package(eigen3_cmake_module REQUIRED)
 find_package(Eigen3 REQUIRED)
 
@@ -43,13 +47,29 @@ add_executable(path_follower_node
 target_compile_features(path_follower_node PUBLIC cxx_std_20)
 ament_target_dependencies(path_follower_node
   rclcpp
+  std_msgs
   nav_msgs
   geometry_msgs
   tf2
   tf2_ros
 )
 
-install(TARGETS yastar global_planner_node path_follower_node
+add_executable(mission_manager_node
+  src/mission_manager_node.cpp
+)
+target_compile_features(mission_manager_node PUBLIC cxx_std_20)
+target_link_libraries(mission_manager_node yaml-cpp)
+ament_target_dependencies(mission_manager_node
+  rclcpp
+  std_msgs
+  std_srvs
+  geometry_msgs
+  nav_msgs
+  visualization_msgs
+  tf2
+)
+
+install(TARGETS yastar global_planner_node path_follower_node mission_manager_node
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION lib/${PROJECT_NAME}

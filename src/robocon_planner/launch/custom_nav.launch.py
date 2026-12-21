@@ -14,12 +14,16 @@ def generate_launch_description():
     nav_pkg = get_package_share_directory('robocon_nav')
 
     params_file = os.path.join(planner_pkg, 'config', 'custom_nav_params.yaml')
+    mission_yaml = os.path.join(planner_pkg, 'config', 'mission_waypoints.yaml')
     static_map_yaml = os.path.join(nav_pkg, 'maps', 'robocon_field.yaml')
     lethal_prior_yaml = os.path.join(nav_pkg, 'maps', 'field_lethal_prior.yaml')
 
     use_sim_time = LaunchConfiguration('use_sim_time')
     use_amcl = LaunchConfiguration('use_amcl')
+    enable_mission = LaunchConfiguration('enable_mission')
+    mission_auto_start = LaunchConfiguration('mission_auto_start')
     use_sim_time_bool = ParameterValue(use_sim_time, value_type=bool)
+    mission_auto_start_bool = ParameterValue(mission_auto_start, value_type=bool)
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -29,8 +33,18 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'use_amcl',
-            default_value='true',
+            default_value='false',
             description='Launch map_server + amcl localization nodes if true',
+        ),
+        DeclareLaunchArgument(
+            'enable_mission',
+            default_value='true',
+            description='Launch mission_manager_node if true',
+        ),
+        DeclareLaunchArgument(
+            'mission_auto_start',
+            default_value='false',
+            description='Auto-start mission after startup grace period',
         ),
 
         # 可选仿真纯定位模块（仅 map_server + amcl，不启动任何 Nav2 规划/控制节点）
@@ -102,5 +116,17 @@ def generate_launch_description():
                 params_file,
                 {'use_sim_time': use_sim_time_bool},
             ],
+        ),
+        Node(
+            package='robocon_planner',
+            executable='mission_manager_node',
+            name='mission_manager_node',
+            output='screen',
+            condition=IfCondition(enable_mission),
+            parameters=[{
+                'use_sim_time': use_sim_time_bool,
+                'mission_yaml': mission_yaml,
+                'auto_start': mission_auto_start_bool,
+            }],
         ),
     ])

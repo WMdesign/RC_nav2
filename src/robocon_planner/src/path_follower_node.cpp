@@ -14,7 +14,9 @@
 #include "geometry_msgs/msg/twist.hpp"
 #include "nav_msgs/msg/occupancy_grid.hpp"
 #include "nav_msgs/msg/path.hpp"
+#include "rclcpp/create_timer.hpp"
 #include "rclcpp/rclcpp.hpp"
+#include "std_msgs/msg/string.hpp"
 #include "tf2/LinearMath/Matrix3x3.h"
 #include "tf2/LinearMath/Quaternion.h"
 #include "tf2_ros/buffer.h"
@@ -83,6 +85,7 @@ public:
     cmd_vel_topic_ = this->declare_parameter<std::string>("cmd_vel_topic", "/cmd_vel");
     lookahead_topic_ = this->declare_parameter<std::string>("lookahead_topic", "/follower_lookahead");
     replan_goal_topic_ = this->declare_parameter<std::string>("replan_goal_topic", "/yastar_goal");
+    event_topic_ = this->declare_parameter<std::string>("event_topic", "/follower_event");
 
     max_vx_ = this->declare_parameter<double>("max_vx", 0.45);
     min_vx_ = this->declare_parameter<double>("min_vx", 0.12);
@@ -120,6 +123,7 @@ public:
     cmd_vel_pub_ = this->create_publisher<geometry_msgs::msg::Twist>(cmd_vel_topic_, 10);
     lookahead_pub_ = this->create_publisher<geometry_msgs::msg::PointStamped>(lookahead_topic_, 10);
     replan_goal_pub_ = this->create_publisher<geometry_msgs::msg::PoseStamped>(replan_goal_topic_, 10);
+    event_pub_ = this->create_publisher<std_msgs::msg::String>(event_topic_, 10);
 
     // Volatile QoS prevents executing stale latched paths on startup.
     path_sub_ = this->create_subscription<nav_msgs::msg::Path>(
@@ -130,13 +134,15 @@ public:
       costmap_topic_, 10,
       std::bind(&PathFollowerNode::costmapCallback, this, std::placeholders::_1));
 
-    last_tick_time_ = std::chrono::steady_clock::now();
+    const auto clock_type = this->get_clock()->get_clock_type();
+    last_replan_time_ = rclcpp::Time(0, 0, clock_type);
+    track_start_time_ = rclcpp::Time(0, 0, clock_type);
+    last_tick_time_ = rclcpp::Time(0, 0, clock_type);
 
     const double safe_rate = std::max(1.0, control_rate_);
-    const auto period = std::chrono::duration_cast<std::chrono::milliseconds>(
-      std::chrono::duration<double>(1.0 / safe_rate));
-    timer_ = this->create_wall_timer(
-      period, std::bind(&PathFollowerNode::controlLoop, this));
+    timer_ = rclcpp::create_timer(
+      this, this->get_clock(), rclcpp::Duration::from_seconds(1.0 / safe_rate),
+      std::bind(&PathFollowerNode::controlLoop, this));
 
     RCLCPP_INFO(
       this->get_logger(),
@@ -167,6 +173,15 @@ public:
   }
 
 private:
+  void publishEvent(const std::string & evt)
+  {
+    if (event_pub_) {
+      std_msgs::msg::String msg;
+      msg.data = evt;
+      event_pub_->publish(msg);
+    }
+  }
+
   void publishCmdVel(double vx, double vy, double wz)
   {
     geometry_msgs::msg::Twist cmd;
@@ -199,7 +214,7 @@ private:
     if (state_ != FollowerState::BLOCKED || !same_goal) {
       replan_attempts_ = 0;
       has_replanned_ = false;
-      track_start_time_ = std::chrono::steady_clock::now();
+      track_start_time_ = this->now();
     }
 
     path_ = *msg;
@@ -207,6 +222,7 @@ private:
     has_goal_ = true;
     closest_idx_ = 0;
     state_ = FollowerState::TRACKING;
+    publishEvent("STARTED");
 
     RCLCPP_INFO(
       this->get_logger(),
@@ -345,8 +361,9 @@ private:
 
   void finishGoal(double dist_err, double yaw_err)
   {
-    const double elapsed_s = std::chrono::duration<double>(
-      std::chrono::steady_clock::now() - track_start_time_).count();
+    const double elapsed_s = (track_start_time_.nanoseconds() > 0)
+      ? (this->now() - track_start_time_).seconds()
+      : 0.0;
     stopRobot();
     path_.poses.clear();
     closest_idx_ = 0;
@@ -354,6 +371,7 @@ private:
     replan_attempts_ = 0;
     has_replanned_ = false;
     state_ = FollowerState::IDLE;
+    publishEvent("REACHED");
 
     RCLCPP_INFO(
       this->get_logger(),
@@ -363,10 +381,14 @@ private:
 
   void controlLoop()
   {
-    const auto now_steady = std::chrono::steady_clock::now();
-    const double dt = std::clamp(
-      std::chrono::duration<double>(now_steady - last_tick_time_).count(), 1e-3, 0.2);
-    last_tick_time_ = now_steady;
+    const rclcpp::Time now = this->now();
+    const double nominal_dt = 1.0 / std::max(1.0, control_rate_);
+    double dt = nominal_dt;
+    if (has_last_tick_ && last_tick_time_.nanoseconds() > 0 && now >= last_tick_time_) {
+      dt = std::clamp((now - last_tick_time_).seconds(), 1e-3, 0.2);
+    }
+    last_tick_time_ = now;
+    has_last_tick_ = true;
 
     if (state_ == FollowerState::IDLE || path_.poses.empty()) {
       return;
@@ -455,7 +477,7 @@ private:
       }
 
       const double since_replan = has_replanned_
-        ? std::chrono::duration<double>(now_steady - last_replan_time_).count()
+        ? (now - last_replan_time_).seconds()
         : std::numeric_limits<double>::infinity();
 
       if (since_replan >= replan_cooldown_) {
@@ -470,19 +492,21 @@ private:
           replan_attempts_ = 0;
           has_replanned_ = false;
           state_ = FollowerState::IDLE;
+          publishEvent("FAILED");
           return;
         }
 
         ++replan_attempts_;
-        last_replan_time_ = now_steady;
+        last_replan_time_ = now;
         has_replanned_ = true;
 
         geometry_msgs::msg::PoseStamped replan_goal = goal_pose_;
-        replan_goal.header.stamp = this->now();
+        replan_goal.header.stamp = now;
         if (replan_goal.header.frame_id.empty()) {
           replan_goal.header.frame_id = global_frame_;
         }
         replan_goal_pub_->publish(replan_goal);
+        publishEvent("BLOCKED");
         RCLCPP_WARN(
           this->get_logger(),
           "Requesting replan (%d/%d) to (%.2f, %.2f) on %s",
@@ -607,6 +631,7 @@ private:
   std::string cmd_vel_topic_;
   std::string lookahead_topic_;
   std::string replan_goal_topic_;
+  std::string event_topic_;
 
   double max_vx_{0.45};
   double min_vx_{0.12};
@@ -651,9 +676,10 @@ private:
 
   int replan_attempts_{0};
   bool has_replanned_{false};
-  std::chrono::steady_clock::time_point last_replan_time_{};
-  std::chrono::steady_clock::time_point track_start_time_{};
-  std::chrono::steady_clock::time_point last_tick_time_{};
+  bool has_last_tick_{false};
+  rclcpp::Time last_replan_time_{0, 0, RCL_ROS_TIME};
+  rclcpp::Time track_start_time_{0, 0, RCL_ROS_TIME};
+  rclcpp::Time last_tick_time_{0, 0, RCL_ROS_TIME};
 
   // ROS interfaces
   std::unique_ptr<tf2_ros::Buffer> tf_buffer_;
@@ -663,6 +689,7 @@ private:
   rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr cmd_vel_pub_;
   rclcpp::Publisher<geometry_msgs::msg::PointStamped>::SharedPtr lookahead_pub_;
   rclcpp::Publisher<geometry_msgs::msg::PoseStamped>::SharedPtr replan_goal_pub_;
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr event_pub_;
   rclcpp::TimerBase::SharedPtr timer_;
 };
 
