@@ -37,7 +37,19 @@ ament_target_dependencies(global_planner_node
   tf2_ros
 )
 
-install(TARGETS yastar global_planner_node
+add_executable(path_follower_node
+  src/path_follower_node.cpp
+)
+target_compile_features(path_follower_node PUBLIC cxx_std_20)
+ament_target_dependencies(path_follower_node
+  rclcpp
+  nav_msgs
+  geometry_msgs
+  tf2
+  tf2_ros
+)
+
+install(TARGETS yastar global_planner_node path_follower_node
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION lib/${PROJECT_NAME}
@@ -45,6 +57,10 @@ install(TARGETS yastar global_planner_node
 
 install(DIRECTORY include/
   DESTINATION include
+)
+
+install(DIRECTORY launch config
+  DESTINATION share/${PROJECT_NAME}
 )
 
 ament_package()

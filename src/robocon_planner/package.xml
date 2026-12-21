@@ -16,6 +16,10 @@
   <depend>tf2_ros</depend>
   <depend>eigen3_cmake_module</depend>
 
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>robocon_nav</exec_depend>
+
   <export>
     <build_type>ament_cmake</build_type>
   </export>

@@ -1,0 +1,147 @@
+amcl:
+  ros__parameters:
+    alpha1: 0.2
+    alpha2: 0.2
+    alpha3: 0.2
+    alpha4: 0.2
+    alpha5: 0.2
+    base_frame_id: "base_footprint"
+    beam_skip_distance: 0.5
+    beam_skip_error_threshold: 0.9
+    beam_skip_threshold: 0.3
+    do_beamskip: false
+    global_frame_id: "map"
+    lambda_short: 0.1
+    laser_likelihood_max_dist: 2.0
+    laser_max_range: 16.0
+    laser_min_range: -1.0
+    laser_model_type: "likelihood_field"
+    max_beams: 60
+    max_particles: 2000
+    min_particles: 500
+    odom_frame_id: "odom"
+    pf_err: 0.05
+    pf_z: 0.99
+    recovery_alpha_fast: 0.0
+    recovery_alpha_slow: 0.0
+    resample_interval: 1
+    robot_model_type: "nav2_amcl::DifferentialMotionModel"
+    save_pose_rate: 0.5
+    scan_topic: "/scan"
+    sigma_hit: 0.2
+    tf_broadcast: true
+    transform_tolerance: 0.5
+    update_min_a: 0.2
+    update_min_d: 0.25
+    z_hit: 0.5
+    z_max: 0.05
+    z_rand: 0.5
+    z_short: 0.05
+    set_initial_pose: true
+    initial_pose:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      yaw: 0.0
+
+elevation_costmap_node:
+  ros__parameters:
+    # 话题与坐标系
+    map_frame: "map"
+    base_frame: "base_link"
+    cloud_topic: "/livox/lidar"
+    static_map_topic: "/map"
+    output_topic: "/elevation_costmap"
+    use_static_map: false
+    mark_unknown_cells: false
+    footprint_clear_radius: 0.38
+
+    # 栅格地图尺寸（0.05 m 分辨率，20 m x 20 m）
+    resolution: 0.05
+    origin_x: -10.0
+    origin_y: -10.0
+    size_x: 20.0
+    size_y: 20.0
+
+    # 点云滤波（节点声明参数名为 max_range）
+    min_range: 0.36
+    max_range: 10.0
+    cloud_min_z: -0.50
+    cloud_max_z: 0.60
+
+    # V1.5/V1.6 2.5D 高程地形判据
+    step_free_max: 0.04
+    step_lethal_min: 0.26
+    slope_free_max_deg: 15.0
+    slope_lethal_deg: 35.0
+    slope_max_rmse: 0.015
+    min_plane_points: 10
+    plane_fit_max_nb_jump: 0.06
+    restrict_roughness: 0.025
+
+    # 三层膨胀参数
+    inscribed_radius: 0.20
+    inflation_radius: 0.65
+    cost_scaling_factor: 3.5
+    publish_rate: 5.0
+
+    # V1.6 精修参数
+    min_lethal_cluster_cells: 3
+    enable_restricted_closing: true
+    restricted_inflation_radius: 0.15
+    enable_elevation_base_cost: true
+    base_elev_min: 0.06
+    base_elev_max: 0.36
+    base_elev_cost_min: 25
+    base_elev_cost_max: 85
+
+global_planner_node:
+  ros__parameters:
+    map_frame: "map"
+    base_frame: "base_footprint"
+    costmap_topic: "/elevation_costmap"
+    goal_topic: "/yastar_goal"
+    path_topic: "/global_path"
+    raw_path_topic: "/global_path_raw"
+    allow_unknown: true
+    unknown_cost: 18.0
+    squeeze_penalty_max: 4.0
+    restricted_penalty_max: 25.0
+    enable_simplify: true
+    simplify_max_cost: 5.0
+    densify_step: 0.10
+    rescue_start_goal: true
+
+path_follower_node:
+  ros__parameters:
+    control_rate: 20.0
+    global_frame: "map"
+    base_frame: "base_link"
+    path_topic: "/global_path"
+    costmap_topic: "/elevation_costmap"
+    cmd_vel_topic: "/cmd_vel"
+    lookahead_topic: "/follower_lookahead"
+    replan_goal_topic: "/yastar_goal"
+    max_vx: 0.45
+    min_vx: 0.12
+    restricted_max_vx: 0.22
+    max_vy: 0.25
+    max_wz: 1.0
+    max_acc_x: 0.8
+    max_acc_w: 2.0
+    stanley_k: 1.6
+    stanley_softening: 0.20
+    kp_yaw: 1.8
+    lookahead_dist: 0.30
+    slowdown_dist: 0.60
+    rotate_in_place_angle: 0.80
+    rotate_in_place_exit_angle: 0.35
+    xy_goal_tolerance: 0.12
+    yaw_goal_tolerance: 0.15
+    enable_goal_yaw_align: false
+    safety_check_dist: 0.40
+    path_safety_check_dist: 0.60
+    restricted_check_dist: 0.35
+    replan_cooldown: 1.0
+    max_replan_attempts: 5
+    holonomic: false
