@@ -1,0 +1,7 @@
+# 继承 optimized 的场地线、足迹、地形与实体参数。只改变总留白和边界软层。
+padding_m: 1.0
+inflation:
+  independent_boundary: true
+  boundary_radius_m: 0.30
+  boundary_decay_per_m: 15.0
+  boundary_max_cost: 100

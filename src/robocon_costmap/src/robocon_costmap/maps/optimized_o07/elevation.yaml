@@ -1,0 +1,22 @@
+center:
+- -0.125
+- -0.04999999999999982
+frame_id: map
+height: 284
+layers:
+  ceiling_height: ceiling_height.csv
+  clearance: clearance.csv
+  elevation: elevation.csv
+  low_clearance: low_clearance.csv
+  valid_mask: valid_mask.csv
+length:
+- 15.25
+- 7.1000000000000005
+origin:
+- -7.75
+- -3.6
+resolution: 0.025
+schema_version: 1
+unknown: nan
+width: 610
+world_sha256: 7500e4f98dbc2e6e83c46576a9163a925bf1c1cf80a516c4094b89289fc32613

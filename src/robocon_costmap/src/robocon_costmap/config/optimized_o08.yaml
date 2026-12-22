@@ -1,0 +1,3 @@
+# 仿真专用。原图、足迹与边界软参数继承 optimized_o07，只平移虚拟线。
+boundary:
+  outward_offset: 0.20  # m，每侧。启动参数优先。

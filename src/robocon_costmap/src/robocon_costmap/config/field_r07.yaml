@@ -1,0 +1,77 @@
+# SDF world → map 恒等，父模型、link、collision 依次相乘。6 根圆桩 + 4 根立柱。
+frame_id: map
+width: 265
+height: 102
+origin: [-6.75, -2.6]
+resolution: 0.05
+world: ROBOCON2027.world
+world_sha256: cec3ad998d7215b829fd1b10b612dfa696953cfbd68aff4e2c90e47e2b05c5e6
+world_to_map: identity
+units: m
+object_count: 10
+objects:
+- id: limit_frame_pillar_0_collision
+  type: polygon
+  vertices:
+  - [1.4, -1.62]
+  - [1.44, -1.62]
+  - [1.44, -1.58]
+  - [1.4, -1.58]
+- id: limit_frame_pillar_1_collision
+  type: polygon
+  vertices:
+  - [0.56, -1.62]
+  - [0.6, -1.62]
+  - [0.6, -1.58]
+  - [0.56, -1.58]
+- id: limit_frame_pillar_2_collision
+  type: polygon
+  vertices:
+  - [1.4, -2.46]
+  - [1.44, -2.46]
+  - [1.44, -2.42]
+  - [1.4, -2.42]
+- id: limit_frame_pillar_3_collision
+  type: polygon
+  vertices:
+  - [0.56, -2.46]
+  - [0.6, -2.46]
+  - [0.6, -2.42]
+  - [0.56, -2.42]
+- id: L_pile_corner_collision
+  type: circle
+  center: [6.0, -2.0]
+  radius: 0.05
+- id: L_pile_negX1_collision
+  type: circle
+  center: [5.1, -2.0]
+  radius: 0.05
+- id: L_pile_negX2_collision
+  type: circle
+  center: [4.2, -2.0]
+  radius: 0.05
+- id: L_pile_negX3_collision
+  type: circle
+  center: [3.3, -2.0]
+  radius: 0.05
+- id: L_pile_posY1_collision
+  type: circle
+  center: [6.0, -1.1]
+  radius: 0.05
+- id: L_pile_posY2_collision
+  type: circle
+  center: [6.0, -0.2]
+  radius: 0.05
+robot:
+  frame_id: base_link
+  source: dog27 black / blackW trunk XY = base_link XY (simulation)
+  models_sha256: {robots/black/mujoco/black_description.xml: 465ee389c16c06b4e4bc7144f852aed83374d2546346e73683d53fd4367245a0,
+    robots/blackW/mujoco/blackW_description.xml: b9a53ae6fdeacbe3ff52fe574ac1fba2d752dbf7491b06c4d950c77cdfd16e57}
+  vertices:
+  - [-0.15, -0.07]
+  - [0.15, -0.07]
+  - [0.298, -0.045]
+  - [0.298, 0.045]
+  - [0.15, 0.07]
+  - [-0.15, 0.07]
+

@@ -1,0 +1,4 @@
+# 仅 view:=inflation 读取；调试起点，不是实车标定。
+soft_radius_m: 0.45
+soft_decay_per_m: 2.0
+r07_debug: true

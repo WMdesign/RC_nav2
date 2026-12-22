@@ -1,0 +1,21 @@
+base_map_geometry:
+  padding_bottom: 0.5
+  padding_left: 0.5
+  padding_right: 0.5
+  padding_top: 0.5
+  resolution: 0.025
+boundary:
+- - -6.75
+  - -2.6
+- - 6.5
+  - -2.6
+- - 6.5
+  - 2.5
+- - -6.75
+  - 2.5
+map_geometry:
+  padding_bottom: 1.0
+  padding_left: 1.0
+  padding_right: 1.0
+  padding_top: 1.0
+  resolution: 0.025

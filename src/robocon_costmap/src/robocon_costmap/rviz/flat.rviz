@@ -1,0 +1,62 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Expanded: ["/Traversability1"]
+      Splitter Ratio: 0.44
+Visualization Manager:
+  Global Options:
+    Fixed Frame: map
+    Background Color: 31; 40; 56
+    Frame Rate: 20
+  Displays:
+    - Class: grid_map_rviz_plugin/GridMap
+      Name: Traversability
+      Enabled: true
+      Topic:
+        Value: /robocon/traversability_map
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Height Transformer: Flat
+      Height Layer: terrain_elevation
+      Color Transformer: IntensityLayer
+      Color Layer: slope_deg
+      Alpha: 1
+      Show Grid Lines: false
+      Use Rainbow: false
+      Min Color: 59; 202; 172
+      Max Color: 221; 67; 36
+      Autocompute Intensity Bounds: false
+      Min Intensity: 0
+      Max Intensity: 90
+    - Class: rviz_default_plugins/Map
+      Name: Terrain Cost
+      Enabled: false
+      Value: false
+      Alpha: 1
+      Color Scheme: map
+      Draw Behind: false
+      Use Timestamp: false
+      Topic:
+        Value: /robocon/global_costmap
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 13
+      Pitch: 1.569
+      Yaw: 4.712389
+      Focal Point:
+        X: -0.125
+        Y: -0.05
+        Z: 0
+Window Geometry:
+  Height: 820
+  Width: 1520
+  Displays:
+    collapsed: false
+  Left Dock Width: 360

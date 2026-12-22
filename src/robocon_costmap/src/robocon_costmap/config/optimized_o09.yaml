@@ -1,0 +1,4 @@
+# 仿真候选。两项均以 F0 为起点。仅裁发布层，邻域和距离场沿用完整输入。
+padding_m: 0.35
+boundary:
+  outward_offset: 0.25

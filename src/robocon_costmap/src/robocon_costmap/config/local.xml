@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <!-- WSL 单机调试。收发双方选同一文件，跨机运行时取消该环境变量。 -->
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>map_shm</transport_id>
+      <type>SHM</type>
+      <segment_size>16777216</segment_size>
+    </transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="local_map" is_default_profile="true">
+    <rtps>
+      <userTransports><transport_id>map_shm</transport_id></userTransports>
+      <useBuiltinTransports>false</useBuiltinTransports>
+    </rtps>
+  </participant>
+</profiles>

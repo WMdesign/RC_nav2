@@ -1,0 +1,14 @@
+traversability_node:
+  ros__parameters:
+    input_topic: /robocon/elevation_map
+    output_topic: /robocon/traversability_map
+    raw_topic: /robocon/global_costmap_raw
+    cost_topic: /robocon/global_costmap
+    input_layer: surface_elevation
+    radius_m: 0.10
+    # 依次为高差 (m)、坡度 (度)、粗糙度 (m)
+    half_points: [0.15, 30.0, 0.05]
+    weights: [0.4, 0.3, 0.3]
+    input_reliable: true
+    input_transient_local: true
+    input_depth: 1

@@ -1,0 +1,8405 @@
+schema_version: 1
+frame_id: map
+resolution: 0.05
+width: 265
+height: 102
+origin:
+- -6.75
+- -2.6
+length:
+- 13.25
+- 5.1000000000000005
+center:
+- -0.125
+- -0.05
+z_reference: 0.0
+world_to_map: identity
+world: ROBOCON2027.world
+world_sha256: cec3ad998d7215b829fd1b10b612dfa696953cfbd68aff4e2c90e47e2b05c5e6
+mesh_sha256:
+  meshes/ramp_10_mesh.obj: 1068868b6f70d69f307c41c6dbf110bd9d89ab127c72db868802d97a1ea83e46
+  meshes/tire_ring_05_mesh.obj: 6d208207c01b1acc73b3f60b9d0f860f522e055bfd425d3831ef8dede327cb8b
+  meshes/tire_ring_06_mesh.obj: 6d208207c01b1acc73b3f60b9d0f860f522e055bfd425d3831ef8dede327cb8b
+unknown: nan
+sampling: vertical_triangle_intersection_at_cell_centers
+layers:
+  elevation: elevation.csv
+  ground_elevation: ground_elevation.csv
+  obstacle_height: obstacle_height.csv
+statistics:
+  elevation:
+    finite: 26980
+    nan: 50
+    min: 0.0
+    max: 0.36
+  ground_elevation:
+    finite: 27030
+    nan: 0
+    min: 0.0
+    max: 0.36
+  obstacle_height:
+    finite: 26980
+    nan: 50
+    min: 0.0
+    max: 0.3
+collisions:
+- name: high_wall_00_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 1.9599999999980413
+  - 1.5999999999998042
+  - 0.0
+  max:
+  - 2.0400000000019585
+  - 2.4000000000001958
+  - 0.3
+- name: stepping_stones_01_00_collision
+  classification: ground
+  geometry: box
+  min:
+  - 4.6000000000000005
+  - 1.7999999999999998
+  - 0.0
+  max:
+  - 4.8
+  - 2.0
+  - 0.2
+- name: stepping_stones_01_01_collision
+  classification: ground
+  geometry: box
+  min:
+  - 4.9
+  - 1.7999999999999998
+  - 0.0
+  max:
+  - 5.1
+  - 2.0
+  - 0.2
+- name: stepping_stones_01_02_collision
+  classification: ground
+  geometry: box
+  min:
+  - 5.2
+  - 1.7999999999999998
+  - 0.0
+  max:
+  - 5.3999999999999995
+  - 2.0
+  - 0.2
+- name: stepping_stones_01_03_collision
+  classification: ground
+  geometry: box
+  min:
+  - 4.75
+  - 2.1999999999999997
+  - 0.0
+  max:
+  - 4.949999999999999
+  - 2.4
+  - 0.2
+- name: stepping_stones_01_04_collision
+  classification: ground
+  geometry: box
+  min:
+  - 5.050000000000001
+  - 2.1999999999999997
+  - 0.0
+  max:
+  - 5.25
+  - 2.4
+  - 0.2
+- name: stepping_stones_01_05_collision
+  classification: ground
+  geometry: box
+  min:
+  - 5.3500000000000005
+  - 2.1999999999999997
+  - 0.0
+  max:
+  - 5.55
+  - 2.4
+  - 0.2
+- name: platform_02_collision
+  classification: ground
+  geometry: box
+  min:
+  - 5.6499999999999995
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - 6.45
+  - 2.5
+  - 0.2
+- name: platform_03_collision
+  classification: ground
+  geometry: box
+  min:
+  - 3.6999999999999997
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - 4.5
+  - 2.5
+  - 0.2
+- name: platform_04_collision
+  classification: ground
+  geometry: box
+  min:
+  - -2.5
+  - 1.8
+  - 0.0
+  max:
+  - 0.5
+  - 2.2
+  - 0.1
+- name: tire_ring_05_00_collision
+  classification: obstacle
+  geometry: mesh
+  min:
+  - -3.12
+  - -2.0
+  - 0.002692
+  max:
+  - -2.5599999999999996
+  - -1.44
+  - 0.107308
+- name: tire_ring_05_01_collision
+  classification: obstacle
+  geometry: mesh
+  min:
+  - -2.5599999999999996
+  - -2.0
+  - 0.002692
+  max:
+  - -1.9999999999999998
+  - -1.44
+  - 0.107308
+- name: tire_ring_05_02_collision
+  classification: obstacle
+  geometry: mesh
+  min:
+  - -2.0
+  - -2.0
+  - 0.002692
+  max:
+  - -1.44
+  - -1.44
+  - 0.107308
+- name: tire_ring_05_03_collision
+  classification: obstacle
+  geometry: mesh
+  min:
+  - -1.44
+  - -2.0
+  - 0.002692
+  max:
+  - -0.8799999999999999
+  - -1.44
+  - 0.107308
+- name: tire_ring_06_00_collision
+  classification: obstacle
+  geometry: mesh
+  min:
+  - -3.12
+  - -2.5599999999999996
+  - 0.002692
+  max:
+  - -2.5599999999999996
+  - -1.9999999999999998
+  - 0.107308
+- name: tire_ring_06_01_collision
+  classification: obstacle
+  geometry: mesh
+  min:
+  - -2.5599999999999996
+  - -2.5599999999999996
+  - 0.002692
+  max:
+  - -1.9999999999999998
+  - -1.9999999999999998
+  - 0.107308
+- name: tire_ring_06_02_collision
+  classification: obstacle
+  geometry: mesh
+  min:
+  - -2.0
+  - -2.5599999999999996
+  - 0.002692
+  max:
+  - -1.44
+  - -1.9999999999999998
+  - 0.107308
+- name: tire_ring_06_03_collision
+  classification: obstacle
+  geometry: mesh
+  min:
+  - -1.44
+  - -2.5599999999999996
+  - 0.002692
+  max:
+  - -0.8799999999999999
+  - -1.9999999999999998
+  - 0.107308
+- name: stairs_07_00_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.320000000000083
+  - -2.400000000000033
+  - 0.0
+  max:
+  - -3.9999999999999174
+  - -1.5999999999999668
+  - 0.12
+- name: stairs_07_01_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.640000000000083
+  - -2.400000000000033
+  - 0.0
+  max:
+  - -4.319999999999918
+  - -1.5999999999999668
+  - 0.24
+- name: platform_08_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.44
+  - -2.4
+  - 0.0
+  max:
+  - -4.64
+  - -1.6
+  - 0.36
+- name: platform_09_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.6000000000000005
+  - -2.4
+  - 0.0
+  max:
+  - -5.8
+  - -1.6
+  - 0.36
+- name: ramp_10_collision
+  classification: ground
+  geometry: mesh
+  min:
+  - -6.60000000000232
+  - -1.600000000001876
+  - 0.0
+  max:
+  - -5.799999999997681
+  - -0.610999999998124
+  - 0.36
+- name: limit_frame_pillar_0_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 1.4
+  - -1.62
+  - 0.0
+  max:
+  - 1.44
+  - -1.58
+  - 0.29
+- name: limit_frame_pillar_1_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 0.5599999999999999
+  - -1.62
+  - 0.0
+  max:
+  - 0.6
+  - -1.58
+  - 0.29
+- name: limit_frame_pillar_2_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 1.4
+  - -2.46
+  - 0.0
+  max:
+  - 1.44
+  - -2.42
+  - 0.29
+- name: limit_frame_pillar_3_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 0.5599999999999999
+  - -2.46
+  - 0.0
+  max:
+  - 0.6
+  - -2.42
+  - 0.29
+- name: limit_frame_beam_x0_collision
+  classification: unknown
+  geometry: box
+  min:
+  - 0.56
+  - -1.62
+  - 0.29
+  max:
+  - 1.44
+  - -1.58
+  - 0.33
+- name: limit_frame_beam_x1_collision
+  classification: unknown
+  geometry: box
+  min:
+  - 0.56
+  - -2.46
+  - 0.29
+  max:
+  - 1.44
+  - -2.42
+  - 0.33
+- name: limit_frame_beam_y0_collision
+  classification: unknown
+  geometry: box
+  min:
+  - 1.4
+  - -2.46
+  - 0.29
+  max:
+  - 1.44
+  - -1.58
+  - 0.33
+- name: limit_frame_beam_y1_collision
+  classification: unknown
+  geometry: box
+  min:
+  - 0.5599999999999999
+  - -2.46
+  - 0.29
+  max:
+  - 0.6
+  - -1.58
+  - 0.33
+- name: L_pile_corner_collision
+  classification: obstacle
+  geometry: cylinder
+  min:
+  - 5.95
+  - -2.05
+  - 0.0
+  max:
+  - 6.05
+  - -1.95
+  - 0.1
+- name: L_pile_negX1_collision
+  classification: obstacle
+  geometry: cylinder
+  min:
+  - 5.05
+  - -2.05
+  - 0.0
+  max:
+  - 5.1499999999999995
+  - -1.95
+  - 0.1
+- name: L_pile_negX2_collision
+  classification: obstacle
+  geometry: cylinder
+  min:
+  - 4.15
+  - -2.05
+  - 0.0
+  max:
+  - 4.25
+  - -1.95
+  - 0.1
+- name: L_pile_negX3_collision
+  classification: obstacle
+  geometry: cylinder
+  min:
+  - 3.25
+  - -2.05
+  - 0.0
+  max:
+  - 3.3499999999999996
+  - -1.95
+  - 0.1
+- name: L_pile_posY1_collision
+  classification: obstacle
+  geometry: cylinder
+  min:
+  - 5.95
+  - -1.1500000000000001
+  - 0.0
+  max:
+  - 6.05
+  - -1.05
+  - 0.1
+- name: L_pile_posY2_collision
+  classification: obstacle
+  geometry: cylinder
+  min:
+  - 5.95
+  - -0.25
+  - 0.0
+  max:
+  - 6.05
+  - -0.15000000000000002
+  - 0.1
+- name: L_reach_A_00_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.98999999999981
+  - -2.038800000000049
+  - 0.0
+  max:
+  - 3.01000000000019
+  - -1.961199999999951
+  - 0.004
+- name: L_reach_A_01_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.951839745962247
+  - -1.9636017856668706
+  - 0.0
+  max:
+  - 3.0079602540377532
+  - -1.8863982143331295
+  - 0.004
+- name: L_reach_A_02_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.8863982143331794
+  - -1.8981602540378872
+  - 0.0
+  max:
+  - 2.96360178566682
+  - -1.842039745962113
+  - 0.004
+- name: L_reach_A_03_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.811199999999998
+  - -1.860000000000008
+  - 0.0
+  max:
+  - 2.888800000000002
+  - -1.839999999999992
+  - 0.004
+- name: L_reach_A_04_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.736398214333184
+  - -1.898160254037899
+  - 0.0
+  max:
+  - 2.813601785666816
+  - -1.8420397459621012
+  - 0.004
+- name: L_reach_A_05_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.692039745962259
+  - -1.963601785666875
+  - 0.0
+  max:
+  - 2.748160254037741
+  - -1.886398214333125
+  - 0.004
+- name: L_reach_A_06_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.6899999999998183
+  - -2.038800000000047
+  - 0.0
+  max:
+  - 2.710000000000182
+  - -1.9611999999999532
+  - 0.004
+- name: L_reach_A_07_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.692039745962241
+  - -2.1136017856668685
+  - 0.0
+  max:
+  - 2.7481602540377588
+  - -2.036398214333132
+  - 0.004
+- name: L_reach_A_08_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.7363982143331773
+  - -2.1579602540378815
+  - 0.0
+  max:
+  - 2.8136017856668225
+  - -2.1018397459621188
+  - 0.004
+- name: L_reach_A_09_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.811199999999996
+  - -2.160000000000016
+  - 0.0
+  max:
+  - 2.8888000000000043
+  - -2.1399999999999837
+  - 0.004
+- name: L_reach_A_10_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.886398214333186
+  - -2.157960254037905
+  - 0.0
+  max:
+  - 2.9636017856668135
+  - -2.101839745962095
+  - 0.004
+- name: L_reach_A_11_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 2.951839745962265
+  - -2.1136017856668774
+  - 0.0
+  max:
+  - 3.0079602540377355
+  - -2.036398214333123
+  - 0.004
+- name: L_reach_B_00_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.1399999999998105
+  - 0.21119999999995104
+  - 0.0
+  max:
+  - 6.16000000000019
+  - 0.28880000000004896
+  - 0.004
+- name: L_reach_B_01_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.1018397459622475
+  - 0.28639821433312945
+  - 0.0
+  max:
+  - 6.157960254037753
+  - 0.36360178566687057
+  - 0.004
+- name: L_reach_B_02_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.03639821433318
+  - 0.35183974596211287
+  - 0.0
+  max:
+  - 6.1136017856668206
+  - 0.40796025403788716
+  - 0.004
+- name: L_reach_B_03_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 5.961199999999998
+  - 0.389999999999992
+  - 0.0
+  max:
+  - 6.038800000000002
+  - 0.410000000000008
+  - 0.004
+- name: L_reach_B_04_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 5.886398214333184
+  - 0.35183974596210105
+  - 0.0
+  max:
+  - 5.963601785666816
+  - 0.407960254037899
+  - 0.004
+- name: L_reach_B_05_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 5.842039745962259
+  - 0.286398214333125
+  - 0.0
+  max:
+  - 5.898160254037741
+  - 0.363601785666875
+  - 0.004
+- name: L_reach_B_06_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 5.839999999999818
+  - 0.2111999999999531
+  - 0.0
+  max:
+  - 5.8600000000001815
+  - 0.2888000000000469
+  - 0.004
+- name: L_reach_B_07_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 5.842039745962241
+  - 0.13639821433313168
+  - 0.0
+  max:
+  - 5.898160254037759
+  - 0.2136017856668683
+  - 0.004
+- name: L_reach_B_08_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 5.886398214333178
+  - 0.09203974596211878
+  - 0.0
+  max:
+  - 5.963601785666822
+  - 0.14816025403788122
+  - 0.004
+- name: L_reach_B_09_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 5.961199999999996
+  - 0.08999999999998395
+  - 0.0
+  max:
+  - 6.038800000000004
+  - 0.11000000000001606
+  - 0.004
+- name: L_reach_B_10_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.036398214333187
+  - 0.09203974596209513
+  - 0.0
+  max:
+  - 6.1136017856668134
+  - 0.14816025403790486
+  - 0.004
+- name: L_reach_B_11_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.101839745962265
+  - 0.13639821433312277
+  - 0.0
+  max:
+  - 6.157960254037735
+  - 0.2136017856668772
+  - 0.004
+- name: L_reach_C_00_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.4581999999998105
+  - -2.357000000000049
+  - 0.0
+  max:
+  - 6.47820000000019
+  - -2.279399999999951
+  - 0.004
+- name: L_reach_C_01_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.420039745962248
+  - -2.2818017856668704
+  - 0.0
+  max:
+  - 6.476160254037753
+  - -2.2045982143331293
+  - 0.004
+- name: L_reach_C_02_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.35459821433318
+  - -2.216360254037887
+  - 0.0
+  max:
+  - 6.431801785666821
+  - -2.1602397459621128
+  - 0.004
+- name: L_reach_C_03_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.279399999999998
+  - -2.1782000000000084
+  - 0.0
+  max:
+  - 6.357000000000002
+  - -2.158199999999992
+  - 0.004
+- name: L_reach_C_04_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.204598214333184
+  - -2.216360254037899
+  - 0.0
+  max:
+  - 6.281801785666816
+  - -2.1602397459621008
+  - 0.004
+- name: L_reach_C_05_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.160239745962259
+  - -2.281801785666875
+  - 0.0
+  max:
+  - 6.216360254037741
+  - -2.204598214333125
+  - 0.004
+- name: L_reach_C_06_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.158199999999818
+  - -2.357000000000047
+  - 0.0
+  max:
+  - 6.1782000000001815
+  - -2.2793999999999532
+  - 0.004
+- name: L_reach_C_07_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.160239745962241
+  - -2.4318017856668686
+  - 0.0
+  max:
+  - 6.216360254037759
+  - -2.354598214333132
+  - 0.004
+- name: L_reach_C_08_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.204598214333178
+  - -2.4761602540378815
+  - 0.0
+  max:
+  - 6.281801785666822
+  - -2.420039745962119
+  - 0.004
+- name: L_reach_C_09_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.279399999999996
+  - -2.478200000000016
+  - 0.0
+  max:
+  - 6.357000000000004
+  - -2.4581999999999837
+  - 0.004
+- name: L_reach_C_10_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.354598214333187
+  - -2.476160254037905
+  - 0.0
+  max:
+  - 6.4318017856668135
+  - -2.4200397459620953
+  - 0.004
+- name: L_reach_C_11_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - 6.420039745962265
+  - -2.4318017856668774
+  - 0.0
+  max:
+  - 6.476160254037735
+  - -2.354598214333123
+  - 0.004
+- name: pit_wall_left_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 0.44999999999999996
+  - 0.0
+  max:
+  - -6.675
+  - 2.45
+  - 0.15
+- name: pit_wall_top_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 2.425
+  - 0.0
+  max:
+  - -4.7
+  - 2.45
+  - 0.15
+- name: pit_wall_right_top_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -4.7250000000000005
+  - 1.45
+  - 0.0
+  max:
+  - -4.7
+  - 2.45
+  - 0.15
+- name: pit_wall_inner_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.7
+  - 1.45
+  - 0.0
+  max:
+  - -4.7
+  - 1.4749999999999999
+  - 0.15
+- name: pit_wall_right_bot_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.7250000000000005
+  - 0.44999999999999996
+  - 0.0
+  max:
+  - -5.7
+  - 1.45
+  - 0.15
+- name: pit_wall_bot_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 0.45
+  - 0.0
+  max:
+  - -5.7
+  - 0.47500000000000003
+  - 0.15
+- name: pit_separator_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.70883403974206
+  - 1.4411659602583806
+  - 0.0
+  max:
+  - -5.6911659602579405
+  - 2.4588340397416193
+  - 0.15
+- name: gravel_500_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.7
+  - 2.4
+  - 0.0
+  max:
+  - -6.6499999999999995
+  - 2.4499999999999997
+  - 0.1192
+- name: gravel_550_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.65
+  - 2.35
+  - 0.0
+  max:
+  - -6.6
+  - 2.4
+  - 0.1008
+- name: gravel_550_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.65
+  - 2.4
+  - 0.0
+  max:
+  - -6.6
+  - 2.4499999999999997
+  - 0.1082
+- name: gravel_600_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.6000000000000005
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.55
+  - 2.35
+  - 0.1066
+- name: gravel_600_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.6000000000000005
+  - 2.35
+  - 0.0
+  max:
+  - -6.55
+  - 2.4
+  - 0.122
+- name: gravel_600_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.6000000000000005
+  - 2.4
+  - 0.0
+  max:
+  - -6.55
+  - 2.4499999999999997
+  - 0.1204
+- name: gravel_650_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.550000000000001
+  - 2.25
+  - 0.0
+  max:
+  - -6.5
+  - 2.3
+  - 0.1268
+- name: gravel_650_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.550000000000001
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.5
+  - 2.35
+  - 0.1026
+- name: gravel_650_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.550000000000001
+  - 2.35
+  - 0.0
+  max:
+  - -6.5
+  - 2.4
+  - 0.1126
+- name: gravel_650_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.550000000000001
+  - 2.4
+  - 0.0
+  max:
+  - -6.5
+  - 2.4499999999999997
+  - 0.1008
+- name: gravel_700_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.5
+  - 2.2
+  - 0.0
+  max:
+  - -6.449999999999999
+  - 2.25
+  - 0.1066
+- name: gravel_700_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.5
+  - 2.25
+  - 0.0
+  max:
+  - -6.449999999999999
+  - 2.3
+  - 0.1152
+- name: gravel_700_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.5
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.449999999999999
+  - 2.35
+  - 0.1008
+- name: gravel_700_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.5
+  - 2.35
+  - 0.0
+  max:
+  - -6.449999999999999
+  - 2.4
+  - 0.106
+- name: gravel_700_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.5
+  - 2.4
+  - 0.0
+  max:
+  - -6.449999999999999
+  - 2.4499999999999997
+  - 0.1194
+- name: gravel_750_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.45
+  - 2.15
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 2.1999999999999997
+  - 0.1164
+- name: gravel_750_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.45
+  - 2.2
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 2.25
+  - 0.1066
+- name: gravel_750_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.45
+  - 2.25
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 2.3
+  - 0.1176
+- name: gravel_750_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.45
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 2.35
+  - 0.1242
+- name: gravel_750_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.45
+  - 2.35
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 2.4
+  - 0.1002
+- name: gravel_750_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.45
+  - 2.4
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 2.4499999999999997
+  - 0.1242
+- name: gravel_800_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.4
+  - 2.1
+  - 0.0
+  max:
+  - -6.35
+  - 2.15
+  - 0.121
+- name: gravel_800_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.4
+  - 2.15
+  - 0.0
+  max:
+  - -6.35
+  - 2.1999999999999997
+  - 0.1102
+- name: gravel_800_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.4
+  - 2.2
+  - 0.0
+  max:
+  - -6.35
+  - 2.25
+  - 0.1046
+- name: gravel_800_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.4
+  - 2.25
+  - 0.0
+  max:
+  - -6.35
+  - 2.3
+  - 0.1288
+- name: gravel_800_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.4
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.35
+  - 2.35
+  - 0.11
+- name: gravel_800_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.4
+  - 2.35
+  - 0.0
+  max:
+  - -6.35
+  - 2.4
+  - 0.1028
+- name: gravel_800_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.4
+  - 2.4
+  - 0.0
+  max:
+  - -6.35
+  - 2.4499999999999997
+  - 0.103
+- name: gravel_850_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.3500000000000005
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -6.3
+  - 2.1
+  - 0.1254
+- name: gravel_850_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.3500000000000005
+  - 2.1
+  - 0.0
+  max:
+  - -6.3
+  - 2.15
+  - 0.1182
+- name: gravel_850_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.3500000000000005
+  - 2.15
+  - 0.0
+  max:
+  - -6.3
+  - 2.1999999999999997
+  - 0.1242
+- name: gravel_850_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.3500000000000005
+  - 2.2
+  - 0.0
+  max:
+  - -6.3
+  - 2.25
+  - 0.1218
+- name: gravel_850_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.3500000000000005
+  - 2.25
+  - 0.0
+  max:
+  - -6.3
+  - 2.3
+  - 0.116
+- name: gravel_850_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.3500000000000005
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.3
+  - 2.35
+  - 0.1292
+- name: gravel_850_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.3500000000000005
+  - 2.35
+  - 0.0
+  max:
+  - -6.3
+  - 2.4
+  - 0.1114
+- name: gravel_850_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.3500000000000005
+  - 2.4
+  - 0.0
+  max:
+  - -6.3
+  - 2.4499999999999997
+  - 0.1166
+- name: gravel_900_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.300000000000001
+  - 2.0
+  - 0.0
+  max:
+  - -6.25
+  - 2.05
+  - 0.1248
+- name: gravel_900_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.300000000000001
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -6.25
+  - 2.1
+  - 0.1186
+- name: gravel_900_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.300000000000001
+  - 2.1
+  - 0.0
+  max:
+  - -6.25
+  - 2.15
+  - 0.1258
+- name: gravel_900_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.300000000000001
+  - 2.15
+  - 0.0
+  max:
+  - -6.25
+  - 2.1999999999999997
+  - 0.1174
+- name: gravel_900_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.300000000000001
+  - 2.2
+  - 0.0
+  max:
+  - -6.25
+  - 2.25
+  - 0.1212
+- name: gravel_900_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.300000000000001
+  - 2.25
+  - 0.0
+  max:
+  - -6.25
+  - 2.3
+  - 0.1014
+- name: gravel_900_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.300000000000001
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.25
+  - 2.35
+  - 0.1068
+- name: gravel_900_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.300000000000001
+  - 2.35
+  - 0.0
+  max:
+  - -6.25
+  - 2.4
+  - 0.1086
+- name: gravel_900_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.300000000000001
+  - 2.4
+  - 0.0
+  max:
+  - -6.25
+  - 2.4499999999999997
+  - 0.1024
+- name: gravel_950_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.25
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -6.199999999999999
+  - 2.0
+  - 0.107
+- name: gravel_950_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.25
+  - 2.0
+  - 0.0
+  max:
+  - -6.199999999999999
+  - 2.05
+  - 0.103
+- name: gravel_950_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.25
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -6.199999999999999
+  - 2.1
+  - 0.1084
+- name: gravel_950_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.25
+  - 2.1
+  - 0.0
+  max:
+  - -6.199999999999999
+  - 2.15
+  - 0.119
+- name: gravel_950_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.25
+  - 2.15
+  - 0.0
+  max:
+  - -6.199999999999999
+  - 2.1999999999999997
+  - 0.111
+- name: gravel_950_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.25
+  - 2.2
+  - 0.0
+  max:
+  - -6.199999999999999
+  - 2.25
+  - 0.1112
+- name: gravel_950_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.25
+  - 2.25
+  - 0.0
+  max:
+  - -6.199999999999999
+  - 2.3
+  - 0.1062
+- name: gravel_950_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.25
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.199999999999999
+  - 2.35
+  - 0.108
+- name: gravel_950_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.25
+  - 2.35
+  - 0.0
+  max:
+  - -6.199999999999999
+  - 2.4
+  - 0.128
+- name: gravel_950_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.25
+  - 2.4
+  - 0.0
+  max:
+  - -6.199999999999999
+  - 2.4499999999999997
+  - 0.1194
+- name: gravel_1000_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.2
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -6.1499999999999995
+  - 1.95
+  - 0.1182
+- name: gravel_1000_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.2
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -6.1499999999999995
+  - 2.0
+  - 0.1052
+- name: gravel_1000_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.2
+  - 2.0
+  - 0.0
+  max:
+  - -6.1499999999999995
+  - 2.05
+  - 0.1218
+- name: gravel_1000_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.2
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -6.1499999999999995
+  - 2.1
+  - 0.105
+- name: gravel_1000_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.2
+  - 2.1
+  - 0.0
+  max:
+  - -6.1499999999999995
+  - 2.15
+  - 0.1114
+- name: gravel_1000_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.2
+  - 2.15
+  - 0.0
+  max:
+  - -6.1499999999999995
+  - 2.1999999999999997
+  - 0.1296
+- name: gravel_1000_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.2
+  - 2.2
+  - 0.0
+  max:
+  - -6.1499999999999995
+  - 2.25
+  - 0.1192
+- name: gravel_1000_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.2
+  - 2.25
+  - 0.0
+  max:
+  - -6.1499999999999995
+  - 2.3
+  - 0.1168
+- name: gravel_1000_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.2
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.1499999999999995
+  - 2.35
+  - 0.1206
+- name: gravel_1000_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.2
+  - 2.35
+  - 0.0
+  max:
+  - -6.1499999999999995
+  - 2.4
+  - 0.1252
+- name: gravel_1000_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.2
+  - 2.4
+  - 0.0
+  max:
+  - -6.1499999999999995
+  - 2.4499999999999997
+  - 0.1232
+- name: gravel_1050_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 1.85
+  - 0.0
+  max:
+  - -6.1
+  - 1.9
+  - 0.1068
+- name: gravel_1050_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -6.1
+  - 1.95
+  - 0.101
+- name: gravel_1050_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -6.1
+  - 2.0
+  - 0.1094
+- name: gravel_1050_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 2.0
+  - 0.0
+  max:
+  - -6.1
+  - 2.05
+  - 0.108
+- name: gravel_1050_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -6.1
+  - 2.1
+  - 0.1064
+- name: gravel_1050_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 2.1
+  - 0.0
+  max:
+  - -6.1
+  - 2.15
+  - 0.1282
+- name: gravel_1050_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 2.15
+  - 0.0
+  max:
+  - -6.1
+  - 2.1999999999999997
+  - 0.1262
+- name: gravel_1050_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 2.2
+  - 0.0
+  max:
+  - -6.1
+  - 2.25
+  - 0.1094
+- name: gravel_1050_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 2.25
+  - 0.0
+  max:
+  - -6.1
+  - 2.3
+  - 0.1196
+- name: gravel_1050_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.1
+  - 2.35
+  - 0.1118
+- name: gravel_1050_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 2.35
+  - 0.0
+  max:
+  - -6.1
+  - 2.4
+  - 0.1274
+- name: gravel_1050_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.15
+  - 2.4
+  - 0.0
+  max:
+  - -6.1
+  - 2.4499999999999997
+  - 0.1138
+- name: gravel_1100_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 1.8
+  - 0.0
+  max:
+  - -6.05
+  - 1.8499999999999999
+  - 0.108
+- name: gravel_1100_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 1.85
+  - 0.0
+  max:
+  - -6.05
+  - 1.9
+  - 0.1074
+- name: gravel_1100_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -6.05
+  - 1.95
+  - 0.1168
+- name: gravel_1100_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -6.05
+  - 2.0
+  - 0.1078
+- name: gravel_1100_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 2.0
+  - 0.0
+  max:
+  - -6.05
+  - 2.05
+  - 0.1176
+- name: gravel_1100_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -6.05
+  - 2.1
+  - 0.127
+- name: gravel_1100_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 2.1
+  - 0.0
+  max:
+  - -6.05
+  - 2.15
+  - 0.112
+- name: gravel_1100_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 2.15
+  - 0.0
+  max:
+  - -6.05
+  - 2.1999999999999997
+  - 0.1066
+- name: gravel_1100_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 2.2
+  - 0.0
+  max:
+  - -6.05
+  - 2.25
+  - 0.13
+- name: gravel_1100_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 2.25
+  - 0.0
+  max:
+  - -6.05
+  - 2.3
+  - 0.1152
+- name: gravel_1100_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.05
+  - 2.35
+  - 0.1028
+- name: gravel_1100_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 2.35
+  - 0.0
+  max:
+  - -6.05
+  - 2.4
+  - 0.1014
+- name: gravel_1100_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 2.4
+  - 0.0
+  max:
+  - -6.05
+  - 2.4499999999999997
+  - 0.1032
+- name: gravel_1150_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 1.75
+  - 0.0
+  max:
+  - -6.0
+  - 1.7999999999999998
+  - 0.1188
+- name: gravel_1150_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 1.8
+  - 0.0
+  max:
+  - -6.0
+  - 1.8499999999999999
+  - 0.1238
+- name: gravel_1150_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 1.85
+  - 0.0
+  max:
+  - -6.0
+  - 1.9
+  - 0.1126
+- name: gravel_1150_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -6.0
+  - 1.95
+  - 0.102
+- name: gravel_1150_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -6.0
+  - 2.0
+  - 0.1114
+- name: gravel_1150_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 2.0
+  - 0.0
+  max:
+  - -6.0
+  - 2.05
+  - 0.1298
+- name: gravel_1150_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -6.0
+  - 2.1
+  - 0.1158
+- name: gravel_1150_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 2.1
+  - 0.0
+  max:
+  - -6.0
+  - 2.15
+  - 0.1292
+- name: gravel_1150_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 2.15
+  - 0.0
+  max:
+  - -6.0
+  - 2.1999999999999997
+  - 0.1258
+- name: gravel_1150_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 2.2
+  - 0.0
+  max:
+  - -6.0
+  - 2.25
+  - 0.1004
+- name: gravel_1150_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 2.25
+  - 0.0
+  max:
+  - -6.0
+  - 2.3
+  - 0.1216
+- name: gravel_1150_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -6.0
+  - 2.35
+  - 0.1204
+- name: gravel_1150_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 2.35
+  - 0.0
+  max:
+  - -6.0
+  - 2.4
+  - 0.1162
+- name: gravel_1150_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.050000000000001
+  - 2.4
+  - 0.0
+  max:
+  - -6.0
+  - 2.4499999999999997
+  - 0.108
+- name: gravel_1200_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 1.75
+  - 0.1192
+- name: gravel_1200_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 1.75
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 1.7999999999999998
+  - 0.1034
+- name: gravel_1200_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 1.8
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 1.8499999999999999
+  - 0.113
+- name: gravel_1200_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 1.85
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 1.9
+  - 0.1136
+- name: gravel_1200_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 1.95
+  - 0.1286
+- name: gravel_1200_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 2.0
+  - 0.1262
+- name: gravel_1200_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 2.0
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 2.05
+  - 0.108
+- name: gravel_1200_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 2.1
+  - 0.115
+- name: gravel_1200_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 2.1
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 2.15
+  - 0.1054
+- name: gravel_1200_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 2.15
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 2.1999999999999997
+  - 0.1274
+- name: gravel_1200_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 2.2
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 2.25
+  - 0.1262
+- name: gravel_1200_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 2.25
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 2.3
+  - 0.109
+- name: gravel_1200_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 2.35
+  - 0.1192
+- name: gravel_1200_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 2.35
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 2.4
+  - 0.1182
+- name: gravel_1200_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -6.0
+  - 2.4
+  - 0.0
+  max:
+  - -5.949999999999999
+  - 2.4499999999999997
+  - 0.1046
+- name: gravel_1250_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 1.7
+  - 0.1228
+- name: gravel_1250_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 1.75
+  - 0.1162
+- name: gravel_1250_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 1.75
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 1.7999999999999998
+  - 0.1234
+- name: gravel_1250_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 1.8
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 1.8499999999999999
+  - 0.116
+- name: gravel_1250_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 1.85
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 1.9
+  - 0.1
+- name: gravel_1250_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 1.95
+  - 0.1098
+- name: gravel_1250_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 2.0
+  - 0.1006
+- name: gravel_1250_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 2.0
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 2.05
+  - 0.1278
+- name: gravel_1250_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 2.1
+  - 0.1264
+- name: gravel_1250_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 2.1
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 2.15
+  - 0.125
+- name: gravel_1250_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 2.15
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 2.1999999999999997
+  - 0.1092
+- name: gravel_1250_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 2.2
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 2.25
+  - 0.1018
+- name: gravel_1250_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 2.25
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 2.3
+  - 0.1264
+- name: gravel_1250_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 2.35
+  - 0.1284
+- name: gravel_1250_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 2.35
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 2.4
+  - 0.1026
+- name: gravel_1250_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.95
+  - 2.4
+  - 0.0
+  max:
+  - -5.8999999999999995
+  - 2.4499999999999997
+  - 0.1146
+- name: gravel_1300_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 1.6
+  - 0.0
+  max:
+  - -5.85
+  - 1.65
+  - 0.102
+- name: gravel_1300_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.85
+  - 1.7
+  - 0.1228
+- name: gravel_1300_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.85
+  - 1.75
+  - 0.123
+- name: gravel_1300_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 1.75
+  - 0.0
+  max:
+  - -5.85
+  - 1.7999999999999998
+  - 0.1038
+- name: gravel_1300_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 1.8
+  - 0.0
+  max:
+  - -5.85
+  - 1.8499999999999999
+  - 0.1142
+- name: gravel_1300_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 1.85
+  - 0.0
+  max:
+  - -5.85
+  - 1.9
+  - 0.1164
+- name: gravel_1300_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.85
+  - 1.95
+  - 0.108
+- name: gravel_1300_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.85
+  - 2.0
+  - 0.1262
+- name: gravel_1300_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 2.0
+  - 0.0
+  max:
+  - -5.85
+  - 2.05
+  - 0.1126
+- name: gravel_1300_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.85
+  - 2.1
+  - 0.1064
+- name: gravel_1300_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 2.1
+  - 0.0
+  max:
+  - -5.85
+  - 2.15
+  - 0.1162
+- name: gravel_1300_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 2.15
+  - 0.0
+  max:
+  - -5.85
+  - 2.1999999999999997
+  - 0.1218
+- name: gravel_1300_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 2.2
+  - 0.0
+  max:
+  - -5.85
+  - 2.25
+  - 0.106
+- name: gravel_1300_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 2.25
+  - 0.0
+  max:
+  - -5.85
+  - 2.3
+  - 0.1094
+- name: gravel_1300_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.85
+  - 2.35
+  - 0.1298
+- name: gravel_1300_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 2.35
+  - 0.0
+  max:
+  - -5.85
+  - 2.4
+  - 0.1194
+- name: gravel_1300_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.9
+  - 2.4
+  - 0.0
+  max:
+  - -5.85
+  - 2.4499999999999997
+  - 0.1132
+- name: gravel_1350_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 1.55
+  - 0.0
+  max:
+  - -5.8
+  - 1.5999999999999999
+  - 0.1156
+- name: gravel_1350_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 1.6
+  - 0.0
+  max:
+  - -5.8
+  - 1.65
+  - 0.1036
+- name: gravel_1350_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.8
+  - 1.7
+  - 0.1068
+- name: gravel_1350_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.8
+  - 1.75
+  - 0.1102
+- name: gravel_1350_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 1.75
+  - 0.0
+  max:
+  - -5.8
+  - 1.7999999999999998
+  - 0.1176
+- name: gravel_1350_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 1.8
+  - 0.0
+  max:
+  - -5.8
+  - 1.8499999999999999
+  - 0.107
+- name: gravel_1350_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 1.85
+  - 0.0
+  max:
+  - -5.8
+  - 1.9
+  - 0.1066
+- name: gravel_1350_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.8
+  - 1.95
+  - 0.1022
+- name: gravel_1350_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.8
+  - 2.0
+  - 0.119
+- name: gravel_1350_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 2.0
+  - 0.0
+  max:
+  - -5.8
+  - 2.05
+  - 0.1068
+- name: gravel_1350_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.8
+  - 2.1
+  - 0.1272
+- name: gravel_1350_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 2.1
+  - 0.0
+  max:
+  - -5.8
+  - 2.15
+  - 0.1258
+- name: gravel_1350_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 2.15
+  - 0.0
+  max:
+  - -5.8
+  - 2.1999999999999997
+  - 0.1022
+- name: gravel_1350_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 2.2
+  - 0.0
+  max:
+  - -5.8
+  - 2.25
+  - 0.1072
+- name: gravel_1350_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 2.25
+  - 0.0
+  max:
+  - -5.8
+  - 2.3
+  - 0.12
+- name: gravel_1350_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.8
+  - 2.35
+  - 0.1064
+- name: gravel_1350_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 2.35
+  - 0.0
+  max:
+  - -5.8
+  - 2.4
+  - 0.104
+- name: gravel_1350_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.8500000000000005
+  - 2.4
+  - 0.0
+  max:
+  - -5.8
+  - 2.4499999999999997
+  - 0.128
+- name: gravel_1400_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 1.5
+  - 0.0
+  max:
+  - -5.75
+  - 1.5499999999999998
+  - 0.1172
+- name: gravel_1400_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 1.55
+  - 0.0
+  max:
+  - -5.75
+  - 1.5999999999999999
+  - 0.1142
+- name: gravel_1400_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 1.6
+  - 0.0
+  max:
+  - -5.75
+  - 1.65
+  - 0.1236
+- name: gravel_1400_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.75
+  - 1.7
+  - 0.1242
+- name: gravel_1400_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.75
+  - 1.75
+  - 0.1058
+- name: gravel_1400_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 1.75
+  - 0.0
+  max:
+  - -5.75
+  - 1.7999999999999998
+  - 0.103
+- name: gravel_1400_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 1.8
+  - 0.0
+  max:
+  - -5.75
+  - 1.8499999999999999
+  - 0.113
+- name: gravel_1400_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 1.85
+  - 0.0
+  max:
+  - -5.75
+  - 1.9
+  - 0.1128
+- name: gravel_1400_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.75
+  - 1.95
+  - 0.114
+- name: gravel_1400_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.75
+  - 2.0
+  - 0.1218
+- name: gravel_1400_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 2.0
+  - 0.0
+  max:
+  - -5.75
+  - 2.05
+  - 0.1202
+- name: gravel_1400_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.75
+  - 2.1
+  - 0.1296
+- name: gravel_1400_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 2.1
+  - 0.0
+  max:
+  - -5.75
+  - 2.15
+  - 0.103
+- name: gravel_1400_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 2.15
+  - 0.0
+  max:
+  - -5.75
+  - 2.1999999999999997
+  - 0.112
+- name: gravel_1400_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 2.2
+  - 0.0
+  max:
+  - -5.75
+  - 2.25
+  - 0.1102
+- name: gravel_1400_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 2.25
+  - 0.0
+  max:
+  - -5.75
+  - 2.3
+  - 0.1258
+- name: gravel_1400_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.75
+  - 2.35
+  - 0.1074
+- name: gravel_1400_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 2.35
+  - 0.0
+  max:
+  - -5.75
+  - 2.4
+  - 0.1058
+- name: gravel_1400_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.800000000000001
+  - 2.4
+  - 0.0
+  max:
+  - -5.75
+  - 2.4499999999999997
+  - 0.1134
+- name: gravel_1450_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 1.5
+  - 0.1126
+- name: gravel_1450_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 1.5
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 1.5499999999999998
+  - 0.1084
+- name: gravel_1450_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 1.55
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 1.5999999999999999
+  - 0.1074
+- name: gravel_1450_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 1.6
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 1.65
+  - 0.1276
+- name: gravel_1450_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 1.7
+  - 0.1132
+- name: gravel_1450_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 1.75
+  - 0.1258
+- name: gravel_1450_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 1.75
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 1.7999999999999998
+  - 0.1166
+- name: gravel_1450_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 1.8
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 1.8499999999999999
+  - 0.1016
+- name: gravel_1450_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 1.85
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 1.9
+  - 0.13
+- name: gravel_1450_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 1.95
+  - 0.125
+- name: gravel_1450_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 2.0
+  - 0.129
+- name: gravel_1450_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 2.0
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 2.05
+  - 0.1278
+- name: gravel_1450_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 2.1
+  - 0.1254
+- name: gravel_1450_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 2.1
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 2.15
+  - 0.105
+- name: gravel_1450_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 2.15
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 2.1999999999999997
+  - 0.1146
+- name: gravel_1450_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 2.2
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 2.25
+  - 0.1064
+- name: gravel_1450_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 2.25
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 2.3
+  - 0.112
+- name: gravel_1450_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 2.35
+  - 0.1018
+- name: gravel_1450_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 2.35
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 2.4
+  - 0.1114
+- name: gravel_1450_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.75
+  - 2.4
+  - 0.0
+  max:
+  - -5.699999999999999
+  - 2.4499999999999997
+  - 0.1296
+- name: gravel_1500_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.5
+  - 0.108
+- name: gravel_1500_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 1.5
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.5499999999999998
+  - 0.1236
+- name: gravel_1500_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 1.55
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.5999999999999999
+  - 0.1136
+- name: gravel_1500_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 1.6
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.65
+  - 0.1126
+- name: gravel_1500_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.7
+  - 0.1288
+- name: gravel_1500_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.75
+  - 0.1298
+- name: gravel_1500_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 1.75
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.7999999999999998
+  - 0.1166
+- name: gravel_1500_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 1.8
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.8499999999999999
+  - 0.1216
+- name: gravel_1500_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 1.85
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.9
+  - 0.1046
+- name: gravel_1500_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.95
+  - 0.109
+- name: gravel_1500_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 2.0
+  - 0.129
+- name: gravel_1500_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 2.0
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 2.05
+  - 0.1174
+- name: gravel_1500_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 2.1
+  - 0.1162
+- name: gravel_1500_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 2.1
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 2.15
+  - 0.1224
+- name: gravel_1500_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 2.15
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 2.1999999999999997
+  - 0.1018
+- name: gravel_1500_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 2.2
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 2.25
+  - 0.1176
+- name: gravel_1500_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 2.25
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 2.3
+  - 0.115
+- name: gravel_1500_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 2.35
+  - 0.1256
+- name: gravel_1500_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 2.35
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 2.4
+  - 0.1048
+- name: gravel_1500_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.7
+  - 2.4
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 2.4499999999999997
+  - 0.1288
+- name: gravel_1550_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.6
+  - 1.5
+  - 0.1024
+- name: gravel_1550_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 1.5
+  - 0.0
+  max:
+  - -5.6
+  - 1.5499999999999998
+  - 0.1056
+- name: gravel_1550_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 1.55
+  - 0.0
+  max:
+  - -5.6
+  - 1.5999999999999999
+  - 0.1178
+- name: gravel_1550_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 1.6
+  - 0.0
+  max:
+  - -5.6
+  - 1.65
+  - 0.1202
+- name: gravel_1550_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.6
+  - 1.7
+  - 0.107
+- name: gravel_1550_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.6
+  - 1.75
+  - 0.1036
+- name: gravel_1550_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 1.75
+  - 0.0
+  max:
+  - -5.6
+  - 1.7999999999999998
+  - 0.1268
+- name: gravel_1550_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 1.8
+  - 0.0
+  max:
+  - -5.6
+  - 1.8499999999999999
+  - 0.1074
+- name: gravel_1550_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 1.85
+  - 0.0
+  max:
+  - -5.6
+  - 1.9
+  - 0.1178
+- name: gravel_1550_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.6
+  - 1.95
+  - 0.1186
+- name: gravel_1550_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.6
+  - 2.0
+  - 0.1126
+- name: gravel_1550_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 2.0
+  - 0.0
+  max:
+  - -5.6
+  - 2.05
+  - 0.1176
+- name: gravel_1550_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.6
+  - 2.1
+  - 0.1156
+- name: gravel_1550_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 2.1
+  - 0.0
+  max:
+  - -5.6
+  - 2.15
+  - 0.128
+- name: gravel_1550_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 2.15
+  - 0.0
+  max:
+  - -5.6
+  - 2.1999999999999997
+  - 0.1062
+- name: gravel_1550_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 2.2
+  - 0.0
+  max:
+  - -5.6
+  - 2.25
+  - 0.1214
+- name: gravel_1550_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 2.25
+  - 0.0
+  max:
+  - -5.6
+  - 2.3
+  - 0.1072
+- name: gravel_1550_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.6
+  - 2.35
+  - 0.1118
+- name: gravel_1550_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 2.35
+  - 0.0
+  max:
+  - -5.6
+  - 2.4
+  - 0.1202
+- name: gravel_1550_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.65
+  - 2.4
+  - 0.0
+  max:
+  - -5.6
+  - 2.4499999999999997
+  - 0.109
+- name: gravel_1600_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.55
+  - 1.5
+  - 0.1094
+- name: gravel_1600_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 1.5
+  - 0.0
+  max:
+  - -5.55
+  - 1.5499999999999998
+  - 0.1226
+- name: gravel_1600_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 1.55
+  - 0.0
+  max:
+  - -5.55
+  - 1.5999999999999999
+  - 0.1022
+- name: gravel_1600_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 1.6
+  - 0.0
+  max:
+  - -5.55
+  - 1.65
+  - 0.1138
+- name: gravel_1600_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.55
+  - 1.7
+  - 0.13
+- name: gravel_1600_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.55
+  - 1.75
+  - 0.1298
+- name: gravel_1600_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 1.75
+  - 0.0
+  max:
+  - -5.55
+  - 1.7999999999999998
+  - 0.1022
+- name: gravel_1600_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 1.8
+  - 0.0
+  max:
+  - -5.55
+  - 1.8499999999999999
+  - 0.1064
+- name: gravel_1600_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 1.85
+  - 0.0
+  max:
+  - -5.55
+  - 1.9
+  - 0.108
+- name: gravel_1600_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.55
+  - 1.95
+  - 0.128
+- name: gravel_1600_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.55
+  - 2.0
+  - 0.1264
+- name: gravel_1600_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 2.0
+  - 0.0
+  max:
+  - -5.55
+  - 2.05
+  - 0.1264
+- name: gravel_1600_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.55
+  - 2.1
+  - 0.111
+- name: gravel_1600_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 2.1
+  - 0.0
+  max:
+  - -5.55
+  - 2.15
+  - 0.1048
+- name: gravel_1600_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 2.15
+  - 0.0
+  max:
+  - -5.55
+  - 2.1999999999999997
+  - 0.125
+- name: gravel_1600_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 2.2
+  - 0.0
+  max:
+  - -5.55
+  - 2.25
+  - 0.1212
+- name: gravel_1600_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 2.25
+  - 0.0
+  max:
+  - -5.55
+  - 2.3
+  - 0.1184
+- name: gravel_1600_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.55
+  - 2.35
+  - 0.1296
+- name: gravel_1600_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 2.35
+  - 0.0
+  max:
+  - -5.55
+  - 2.4
+  - 0.1196
+- name: gravel_1600_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.6000000000000005
+  - 2.4
+  - 0.0
+  max:
+  - -5.55
+  - 2.4499999999999997
+  - 0.1002
+- name: gravel_1650_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.5
+  - 1.5
+  - 0.1246
+- name: gravel_1650_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 1.5
+  - 0.0
+  max:
+  - -5.5
+  - 1.5499999999999998
+  - 0.109
+- name: gravel_1650_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 1.55
+  - 0.0
+  max:
+  - -5.5
+  - 1.5999999999999999
+  - 0.12
+- name: gravel_1650_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 1.6
+  - 0.0
+  max:
+  - -5.5
+  - 1.65
+  - 0.1282
+- name: gravel_1650_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.5
+  - 1.7
+  - 0.104
+- name: gravel_1650_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.5
+  - 1.75
+  - 0.1034
+- name: gravel_1650_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 1.75
+  - 0.0
+  max:
+  - -5.5
+  - 1.7999999999999998
+  - 0.1032
+- name: gravel_1650_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 1.8
+  - 0.0
+  max:
+  - -5.5
+  - 1.8499999999999999
+  - 0.1166
+- name: gravel_1650_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 1.85
+  - 0.0
+  max:
+  - -5.5
+  - 1.9
+  - 0.1082
+- name: gravel_1650_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.5
+  - 1.95
+  - 0.1182
+- name: gravel_1650_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.5
+  - 2.0
+  - 0.1216
+- name: gravel_1650_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 2.0
+  - 0.0
+  max:
+  - -5.5
+  - 2.05
+  - 0.1062
+- name: gravel_1650_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.5
+  - 2.1
+  - 0.119
+- name: gravel_1650_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 2.1
+  - 0.0
+  max:
+  - -5.5
+  - 2.15
+  - 0.108
+- name: gravel_1650_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 2.15
+  - 0.0
+  max:
+  - -5.5
+  - 2.1999999999999997
+  - 0.1146
+- name: gravel_1650_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 2.2
+  - 0.0
+  max:
+  - -5.5
+  - 2.25
+  - 0.1272
+- name: gravel_1650_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 2.25
+  - 0.0
+  max:
+  - -5.5
+  - 2.3
+  - 0.1254
+- name: gravel_1650_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.5
+  - 2.35
+  - 0.1028
+- name: gravel_1650_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 2.35
+  - 0.0
+  max:
+  - -5.5
+  - 2.4
+  - 0.1128
+- name: gravel_1650_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.550000000000001
+  - 2.4
+  - 0.0
+  max:
+  - -5.5
+  - 2.4499999999999997
+  - 0.1084
+- name: gravel_1700_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 1.5
+  - 0.1002
+- name: gravel_1700_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 1.5
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 1.5499999999999998
+  - 0.1232
+- name: gravel_1700_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 1.55
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 1.5999999999999999
+  - 0.1192
+- name: gravel_1700_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 1.6
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 1.65
+  - 0.1078
+- name: gravel_1700_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 1.7
+  - 0.1222
+- name: gravel_1700_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 1.75
+  - 0.1166
+- name: gravel_1700_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 1.75
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 1.7999999999999998
+  - 0.1128
+- name: gravel_1700_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 1.8
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 1.8499999999999999
+  - 0.1002
+- name: gravel_1700_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 1.85
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 1.9
+  - 0.1022
+- name: gravel_1700_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 1.95
+  - 0.1264
+- name: gravel_1700_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 2.0
+  - 0.1272
+- name: gravel_1700_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 2.0
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 2.05
+  - 0.1164
+- name: gravel_1700_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 2.1
+  - 0.125
+- name: gravel_1700_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 2.1
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 2.15
+  - 0.1174
+- name: gravel_1700_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 2.15
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 2.1999999999999997
+  - 0.1044
+- name: gravel_1700_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 2.2
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 2.25
+  - 0.1038
+- name: gravel_1700_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 2.25
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 2.3
+  - 0.1092
+- name: gravel_1700_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 2.35
+  - 0.127
+- name: gravel_1700_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 2.35
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 2.4
+  - 0.1238
+- name: gravel_1700_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.5
+  - 2.4
+  - 0.0
+  max:
+  - -5.449999999999999
+  - 2.4499999999999997
+  - 0.1258
+- name: gravel_1750_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 1.5
+  - 0.127
+- name: gravel_1750_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 1.5
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 1.5499999999999998
+  - 0.1064
+- name: gravel_1750_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 1.55
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 1.5999999999999999
+  - 0.1074
+- name: gravel_1750_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 1.6
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 1.65
+  - 0.103
+- name: gravel_1750_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 1.7
+  - 0.1234
+- name: gravel_1750_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 1.75
+  - 0.1266
+- name: gravel_1750_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 1.75
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 1.7999999999999998
+  - 0.1122
+- name: gravel_1750_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 1.8
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 1.8499999999999999
+  - 0.1186
+- name: gravel_1750_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 1.85
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 1.9
+  - 0.1046
+- name: gravel_1750_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 1.95
+  - 0.1278
+- name: gravel_1750_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 2.0
+  - 0.126
+- name: gravel_1750_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 2.0
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 2.05
+  - 0.1292
+- name: gravel_1750_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 2.1
+  - 0.1244
+- name: gravel_1750_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 2.1
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 2.15
+  - 0.1264
+- name: gravel_1750_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 2.15
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 2.1999999999999997
+  - 0.1008
+- name: gravel_1750_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 2.2
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 2.25
+  - 0.122
+- name: gravel_1750_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 2.25
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 2.3
+  - 0.11
+- name: gravel_1750_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 2.35
+  - 0.128
+- name: gravel_1750_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 2.35
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 2.4
+  - 0.124
+- name: gravel_1750_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.45
+  - 2.4
+  - 0.0
+  max:
+  - -5.3999999999999995
+  - 2.4499999999999997
+  - 0.126
+- name: gravel_1800_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.35
+  - 1.5
+  - 0.1244
+- name: gravel_1800_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 1.5
+  - 0.0
+  max:
+  - -5.35
+  - 1.5499999999999998
+  - 0.108
+- name: gravel_1800_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 1.55
+  - 0.0
+  max:
+  - -5.35
+  - 1.5999999999999999
+  - 0.1236
+- name: gravel_1800_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 1.6
+  - 0.0
+  max:
+  - -5.35
+  - 1.65
+  - 0.1032
+- name: gravel_1800_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.35
+  - 1.7
+  - 0.1262
+- name: gravel_1800_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.35
+  - 1.75
+  - 0.1258
+- name: gravel_1800_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 1.75
+  - 0.0
+  max:
+  - -5.35
+  - 1.7999999999999998
+  - 0.1066
+- name: gravel_1800_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 1.8
+  - 0.0
+  max:
+  - -5.35
+  - 1.8499999999999999
+  - 0.1244
+- name: gravel_1800_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 1.85
+  - 0.0
+  max:
+  - -5.35
+  - 1.9
+  - 0.1138
+- name: gravel_1800_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.35
+  - 1.95
+  - 0.1092
+- name: gravel_1800_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.35
+  - 2.0
+  - 0.1238
+- name: gravel_1800_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 2.0
+  - 0.0
+  max:
+  - -5.35
+  - 2.05
+  - 0.1068
+- name: gravel_1800_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.35
+  - 2.1
+  - 0.1008
+- name: gravel_1800_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 2.1
+  - 0.0
+  max:
+  - -5.35
+  - 2.15
+  - 0.1058
+- name: gravel_1800_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 2.15
+  - 0.0
+  max:
+  - -5.35
+  - 2.1999999999999997
+  - 0.1098
+- name: gravel_1800_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 2.2
+  - 0.0
+  max:
+  - -5.35
+  - 2.25
+  - 0.126
+- name: gravel_1800_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 2.25
+  - 0.0
+  max:
+  - -5.35
+  - 2.3
+  - 0.129
+- name: gravel_1800_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.35
+  - 2.35
+  - 0.1084
+- name: gravel_1800_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 2.35
+  - 0.0
+  max:
+  - -5.35
+  - 2.4
+  - 0.1192
+- name: gravel_1800_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.4
+  - 2.4
+  - 0.0
+  max:
+  - -5.35
+  - 2.4499999999999997
+  - 0.112
+- name: gravel_1850_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.3
+  - 1.5
+  - 0.1294
+- name: gravel_1850_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 1.5
+  - 0.0
+  max:
+  - -5.3
+  - 1.5499999999999998
+  - 0.116
+- name: gravel_1850_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 1.55
+  - 0.0
+  max:
+  - -5.3
+  - 1.5999999999999999
+  - 0.1282
+- name: gravel_1850_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 1.6
+  - 0.0
+  max:
+  - -5.3
+  - 1.65
+  - 0.1034
+- name: gravel_1850_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.3
+  - 1.7
+  - 0.1292
+- name: gravel_1850_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.3
+  - 1.75
+  - 0.1054
+- name: gravel_1850_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 1.75
+  - 0.0
+  max:
+  - -5.3
+  - 1.7999999999999998
+  - 0.1288
+- name: gravel_1850_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 1.8
+  - 0.0
+  max:
+  - -5.3
+  - 1.8499999999999999
+  - 0.108
+- name: gravel_1850_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 1.85
+  - 0.0
+  max:
+  - -5.3
+  - 1.9
+  - 0.1032
+- name: gravel_1850_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.3
+  - 1.95
+  - 0.113
+- name: gravel_1850_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.3
+  - 2.0
+  - 0.1218
+- name: gravel_1850_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 2.0
+  - 0.0
+  max:
+  - -5.3
+  - 2.05
+  - 0.1094
+- name: gravel_1850_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.3
+  - 2.1
+  - 0.1182
+- name: gravel_1850_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 2.1
+  - 0.0
+  max:
+  - -5.3
+  - 2.15
+  - 0.1154
+- name: gravel_1850_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 2.15
+  - 0.0
+  max:
+  - -5.3
+  - 2.1999999999999997
+  - 0.1116
+- name: gravel_1850_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 2.2
+  - 0.0
+  max:
+  - -5.3
+  - 2.25
+  - 0.1172
+- name: gravel_1850_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 2.25
+  - 0.0
+  max:
+  - -5.3
+  - 2.3
+  - 0.1076
+- name: gravel_1850_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.3
+  - 2.35
+  - 0.1212
+- name: gravel_1850_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 2.35
+  - 0.0
+  max:
+  - -5.3
+  - 2.4
+  - 0.1
+- name: gravel_1850_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.3500000000000005
+  - 2.4
+  - 0.0
+  max:
+  - -5.3
+  - 2.4499999999999997
+  - 0.1278
+- name: gravel_1900_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.25
+  - 1.5
+  - 0.1162
+- name: gravel_1900_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 1.5
+  - 0.0
+  max:
+  - -5.25
+  - 1.5499999999999998
+  - 0.1216
+- name: gravel_1900_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 1.55
+  - 0.0
+  max:
+  - -5.25
+  - 1.5999999999999999
+  - 0.1222
+- name: gravel_1900_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 1.6
+  - 0.0
+  max:
+  - -5.25
+  - 1.65
+  - 0.1202
+- name: gravel_1900_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.25
+  - 1.7
+  - 0.111
+- name: gravel_1900_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.25
+  - 1.75
+  - 0.102
+- name: gravel_1900_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 1.75
+  - 0.0
+  max:
+  - -5.25
+  - 1.7999999999999998
+  - 0.12
+- name: gravel_1900_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 1.8
+  - 0.0
+  max:
+  - -5.25
+  - 1.8499999999999999
+  - 0.11
+- name: gravel_1900_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 1.85
+  - 0.0
+  max:
+  - -5.25
+  - 1.9
+  - 0.1094
+- name: gravel_1900_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.25
+  - 1.95
+  - 0.1254
+- name: gravel_1900_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.25
+  - 2.0
+  - 0.1216
+- name: gravel_1900_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 2.0
+  - 0.0
+  max:
+  - -5.25
+  - 2.05
+  - 0.109
+- name: gravel_1900_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.25
+  - 2.1
+  - 0.1092
+- name: gravel_1900_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 2.1
+  - 0.0
+  max:
+  - -5.25
+  - 2.15
+  - 0.1122
+- name: gravel_1900_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 2.15
+  - 0.0
+  max:
+  - -5.25
+  - 2.1999999999999997
+  - 0.112
+- name: gravel_1900_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 2.2
+  - 0.0
+  max:
+  - -5.25
+  - 2.25
+  - 0.1088
+- name: gravel_1900_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 2.25
+  - 0.0
+  max:
+  - -5.25
+  - 2.3
+  - 0.1038
+- name: gravel_1900_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.25
+  - 2.35
+  - 0.1126
+- name: gravel_1900_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 2.35
+  - 0.0
+  max:
+  - -5.25
+  - 2.4
+  - 0.1282
+- name: gravel_1900_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.300000000000001
+  - 2.4
+  - 0.0
+  max:
+  - -5.25
+  - 2.4499999999999997
+  - 0.1204
+- name: gravel_1950_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 1.5
+  - 0.127
+- name: gravel_1950_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 1.5
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 1.5499999999999998
+  - 0.1184
+- name: gravel_1950_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 1.55
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 1.5999999999999999
+  - 0.109
+- name: gravel_1950_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 1.6
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 1.65
+  - 0.1164
+- name: gravel_1950_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 1.7
+  - 0.1
+- name: gravel_1950_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 1.75
+  - 0.1086
+- name: gravel_1950_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 1.75
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 1.7999999999999998
+  - 0.1128
+- name: gravel_1950_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 1.8
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 1.8499999999999999
+  - 0.1174
+- name: gravel_1950_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 1.85
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 1.9
+  - 0.1196
+- name: gravel_1950_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 1.95
+  - 0.114
+- name: gravel_1950_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 2.0
+  - 0.1132
+- name: gravel_1950_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 2.0
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 2.05
+  - 0.1064
+- name: gravel_1950_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 2.1
+  - 0.1142
+- name: gravel_1950_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 2.1
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 2.15
+  - 0.127
+- name: gravel_1950_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 2.15
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 2.1999999999999997
+  - 0.1238
+- name: gravel_1950_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 2.2
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 2.25
+  - 0.105
+- name: gravel_1950_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 2.25
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 2.3
+  - 0.1026
+- name: gravel_1950_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 2.35
+  - 0.1154
+- name: gravel_1950_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 2.35
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 2.4
+  - 0.119
+- name: gravel_1950_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.25
+  - 2.4
+  - 0.0
+  max:
+  - -5.199999999999999
+  - 2.4499999999999997
+  - 0.11
+- name: gravel_2000_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 1.5
+  - 0.1246
+- name: gravel_2000_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 1.5
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 1.5499999999999998
+  - 0.1226
+- name: gravel_2000_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 1.55
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 1.5999999999999999
+  - 0.1202
+- name: gravel_2000_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 1.6
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 1.65
+  - 0.1068
+- name: gravel_2000_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 1.7
+  - 0.106
+- name: gravel_2000_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 1.75
+  - 0.1008
+- name: gravel_2000_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 1.75
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 1.7999999999999998
+  - 0.1074
+- name: gravel_2000_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 1.8
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 1.8499999999999999
+  - 0.1142
+- name: gravel_2000_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 1.85
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 1.9
+  - 0.1254
+- name: gravel_2000_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 1.95
+  - 0.1022
+- name: gravel_2000_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 2.0
+  - 0.1124
+- name: gravel_2000_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 2.0
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 2.05
+  - 0.1188
+- name: gravel_2000_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 2.1
+  - 0.1058
+- name: gravel_2000_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 2.1
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 2.15
+  - 0.1208
+- name: gravel_2000_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 2.15
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 2.1999999999999997
+  - 0.1148
+- name: gravel_2000_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 2.2
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 2.25
+  - 0.1074
+- name: gravel_2000_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 2.25
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 2.3
+  - 0.1196
+- name: gravel_2000_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 2.35
+  - 0.1002
+- name: gravel_2000_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 2.35
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 2.4
+  - 0.1226
+- name: gravel_2000_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.2
+  - 2.4
+  - 0.0
+  max:
+  - -5.1499999999999995
+  - 2.4499999999999997
+  - 0.1232
+- name: gravel_2050_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.1
+  - 1.5
+  - 0.1032
+- name: gravel_2050_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 1.5
+  - 0.0
+  max:
+  - -5.1
+  - 1.5499999999999998
+  - 0.1128
+- name: gravel_2050_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 1.55
+  - 0.0
+  max:
+  - -5.1
+  - 1.5999999999999999
+  - 0.1052
+- name: gravel_2050_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 1.6
+  - 0.0
+  max:
+  - -5.1
+  - 1.65
+  - 0.1288
+- name: gravel_2050_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.1
+  - 1.7
+  - 0.1156
+- name: gravel_2050_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.1
+  - 1.75
+  - 0.1016
+- name: gravel_2050_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 1.75
+  - 0.0
+  max:
+  - -5.1
+  - 1.7999999999999998
+  - 0.1074
+- name: gravel_2050_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 1.8
+  - 0.0
+  max:
+  - -5.1
+  - 1.8499999999999999
+  - 0.1254
+- name: gravel_2050_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 1.85
+  - 0.0
+  max:
+  - -5.1
+  - 1.9
+  - 0.1136
+- name: gravel_2050_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.1
+  - 1.95
+  - 0.124
+- name: gravel_2050_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.1
+  - 2.0
+  - 0.12
+- name: gravel_2050_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 2.0
+  - 0.0
+  max:
+  - -5.1
+  - 2.05
+  - 0.1296
+- name: gravel_2050_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.1
+  - 2.1
+  - 0.1178
+- name: gravel_2050_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 2.1
+  - 0.0
+  max:
+  - -5.1
+  - 2.15
+  - 0.1286
+- name: gravel_2050_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 2.15
+  - 0.0
+  max:
+  - -5.1
+  - 2.1999999999999997
+  - 0.1268
+- name: gravel_2050_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 2.2
+  - 0.0
+  max:
+  - -5.1
+  - 2.25
+  - 0.1184
+- name: gravel_2050_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 2.25
+  - 0.0
+  max:
+  - -5.1
+  - 2.3
+  - 0.1216
+- name: gravel_2050_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.1
+  - 2.35
+  - 0.1152
+- name: gravel_2050_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 2.35
+  - 0.0
+  max:
+  - -5.1
+  - 2.4
+  - 0.125
+- name: gravel_2050_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.15
+  - 2.4
+  - 0.0
+  max:
+  - -5.1
+  - 2.4499999999999997
+  - 0.1164
+- name: gravel_2100_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.05
+  - 1.5
+  - 0.127
+- name: gravel_2100_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 1.5
+  - 0.0
+  max:
+  - -5.05
+  - 1.5499999999999998
+  - 0.1224
+- name: gravel_2100_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 1.55
+  - 0.0
+  max:
+  - -5.05
+  - 1.5999999999999999
+  - 0.1142
+- name: gravel_2100_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 1.6
+  - 0.0
+  max:
+  - -5.05
+  - 1.65
+  - 0.1078
+- name: gravel_2100_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.05
+  - 1.7
+  - 0.1074
+- name: gravel_2100_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.05
+  - 1.75
+  - 0.1192
+- name: gravel_2100_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 1.75
+  - 0.0
+  max:
+  - -5.05
+  - 1.7999999999999998
+  - 0.123
+- name: gravel_2100_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 1.8
+  - 0.0
+  max:
+  - -5.05
+  - 1.8499999999999999
+  - 0.1156
+- name: gravel_2100_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 1.85
+  - 0.0
+  max:
+  - -5.05
+  - 1.9
+  - 0.1188
+- name: gravel_2100_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.05
+  - 1.95
+  - 0.1082
+- name: gravel_2100_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.05
+  - 2.0
+  - 0.1024
+- name: gravel_2100_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 2.0
+  - 0.0
+  max:
+  - -5.05
+  - 2.05
+  - 0.1086
+- name: gravel_2100_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.05
+  - 2.1
+  - 0.1082
+- name: gravel_2100_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 2.1
+  - 0.0
+  max:
+  - -5.05
+  - 2.15
+  - 0.1096
+- name: gravel_2100_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 2.15
+  - 0.0
+  max:
+  - -5.05
+  - 2.1999999999999997
+  - 0.1162
+- name: gravel_2100_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 2.2
+  - 0.0
+  max:
+  - -5.05
+  - 2.25
+  - 0.1042
+- name: gravel_2100_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 2.25
+  - 0.0
+  max:
+  - -5.05
+  - 2.3
+  - 0.107
+- name: gravel_2100_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.05
+  - 2.35
+  - 0.1208
+- name: gravel_2100_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 2.35
+  - 0.0
+  max:
+  - -5.05
+  - 2.4
+  - 0.1212
+- name: gravel_2100_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.1000000000000005
+  - 2.4
+  - 0.0
+  max:
+  - -5.05
+  - 2.4499999999999997
+  - 0.102
+- name: gravel_2150_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -5.0
+  - 1.5
+  - 0.1122
+- name: gravel_2150_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 1.5
+  - 0.0
+  max:
+  - -5.0
+  - 1.5499999999999998
+  - 0.1162
+- name: gravel_2150_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 1.55
+  - 0.0
+  max:
+  - -5.0
+  - 1.5999999999999999
+  - 0.1124
+- name: gravel_2150_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 1.6
+  - 0.0
+  max:
+  - -5.0
+  - 1.65
+  - 0.1062
+- name: gravel_2150_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.0
+  - 1.7
+  - 0.1126
+- name: gravel_2150_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -5.0
+  - 1.75
+  - 0.1272
+- name: gravel_2150_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 1.75
+  - 0.0
+  max:
+  - -5.0
+  - 1.7999999999999998
+  - 0.1176
+- name: gravel_2150_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 1.8
+  - 0.0
+  max:
+  - -5.0
+  - 1.8499999999999999
+  - 0.1208
+- name: gravel_2150_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 1.85
+  - 0.0
+  max:
+  - -5.0
+  - 1.9
+  - 0.1258
+- name: gravel_2150_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -5.0
+  - 1.95
+  - 0.123
+- name: gravel_2150_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -5.0
+  - 2.0
+  - 0.1114
+- name: gravel_2150_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 2.0
+  - 0.0
+  max:
+  - -5.0
+  - 2.05
+  - 0.1002
+- name: gravel_2150_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -5.0
+  - 2.1
+  - 0.1106
+- name: gravel_2150_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 2.1
+  - 0.0
+  max:
+  - -5.0
+  - 2.15
+  - 0.1226
+- name: gravel_2150_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 2.15
+  - 0.0
+  max:
+  - -5.0
+  - 2.1999999999999997
+  - 0.1256
+- name: gravel_2150_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 2.2
+  - 0.0
+  max:
+  - -5.0
+  - 2.25
+  - 0.1286
+- name: gravel_2150_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 2.25
+  - 0.0
+  max:
+  - -5.0
+  - 2.3
+  - 0.1126
+- name: gravel_2150_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -5.0
+  - 2.35
+  - 0.1224
+- name: gravel_2150_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 2.35
+  - 0.0
+  max:
+  - -5.0
+  - 2.4
+  - 0.1164
+- name: gravel_2150_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.050000000000001
+  - 2.4
+  - 0.0
+  max:
+  - -5.0
+  - 2.4499999999999997
+  - 0.118
+- name: gravel_2200_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 1.5
+  - 0.1066
+- name: gravel_2200_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 1.5
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 1.5499999999999998
+  - 0.1066
+- name: gravel_2200_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 1.55
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 1.5999999999999999
+  - 0.113
+- name: gravel_2200_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 1.6
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 1.65
+  - 0.1008
+- name: gravel_2200_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 1.7
+  - 0.11
+- name: gravel_2200_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 1.75
+  - 0.1204
+- name: gravel_2200_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 1.75
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 1.7999999999999998
+  - 0.1122
+- name: gravel_2200_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 1.8
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 1.8499999999999999
+  - 0.105
+- name: gravel_2200_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 1.85
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 1.9
+  - 0.114
+- name: gravel_2200_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 1.95
+  - 0.1038
+- name: gravel_2200_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 2.0
+  - 0.1186
+- name: gravel_2200_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 2.0
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 2.05
+  - 0.1008
+- name: gravel_2200_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 2.1
+  - 0.1118
+- name: gravel_2200_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 2.1
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 2.15
+  - 0.117
+- name: gravel_2200_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 2.15
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 2.1999999999999997
+  - 0.1008
+- name: gravel_2200_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 2.2
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 2.25
+  - 0.1192
+- name: gravel_2200_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 2.25
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 2.3
+  - 0.104
+- name: gravel_2200_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 2.35
+  - 0.1138
+- name: gravel_2200_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 2.35
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 2.4
+  - 0.1016
+- name: gravel_2200_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -5.0
+  - 2.4
+  - 0.0
+  max:
+  - -4.949999999999999
+  - 2.4499999999999997
+  - 0.1114
+- name: gravel_2250_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 1.5
+  - 0.1064
+- name: gravel_2250_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 1.5
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 1.5499999999999998
+  - 0.1098
+- name: gravel_2250_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 1.55
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 1.5999999999999999
+  - 0.1228
+- name: gravel_2250_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 1.6
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 1.65
+  - 0.1114
+- name: gravel_2250_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 1.7
+  - 0.1226
+- name: gravel_2250_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 1.75
+  - 0.125
+- name: gravel_2250_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 1.75
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 1.7999999999999998
+  - 0.1076
+- name: gravel_2250_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 1.8
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 1.8499999999999999
+  - 0.1024
+- name: gravel_2250_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 1.85
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 1.9
+  - 0.1006
+- name: gravel_2250_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 1.95
+  - 0.1162
+- name: gravel_2250_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 2.0
+  - 0.13
+- name: gravel_2250_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 2.0
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 2.05
+  - 0.1104
+- name: gravel_2250_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 2.1
+  - 0.1196
+- name: gravel_2250_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 2.1
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 2.15
+  - 0.1234
+- name: gravel_2250_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 2.15
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 2.1999999999999997
+  - 0.1196
+- name: gravel_2250_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 2.2
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 2.25
+  - 0.1226
+- name: gravel_2250_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 2.25
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 2.3
+  - 0.1284
+- name: gravel_2250_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 2.35
+  - 0.106
+- name: gravel_2250_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 2.35
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 2.4
+  - 0.1006
+- name: gravel_2250_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.95
+  - 2.4
+  - 0.0
+  max:
+  - -4.8999999999999995
+  - 2.4499999999999997
+  - 0.1046
+- name: gravel_2300_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -4.85
+  - 1.5
+  - 0.1038
+- name: gravel_2300_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 1.5
+  - 0.0
+  max:
+  - -4.85
+  - 1.5499999999999998
+  - 0.12
+- name: gravel_2300_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 1.55
+  - 0.0
+  max:
+  - -4.85
+  - 1.5999999999999999
+  - 0.117
+- name: gravel_2300_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 1.6
+  - 0.0
+  max:
+  - -4.85
+  - 1.65
+  - 0.1066
+- name: gravel_2300_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -4.85
+  - 1.7
+  - 0.121
+- name: gravel_2300_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -4.85
+  - 1.75
+  - 0.123
+- name: gravel_2300_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 1.75
+  - 0.0
+  max:
+  - -4.85
+  - 1.7999999999999998
+  - 0.105
+- name: gravel_2300_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 1.8
+  - 0.0
+  max:
+  - -4.85
+  - 1.8499999999999999
+  - 0.1182
+- name: gravel_2300_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 1.85
+  - 0.0
+  max:
+  - -4.85
+  - 1.9
+  - 0.1224
+- name: gravel_2300_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -4.85
+  - 1.95
+  - 0.1034
+- name: gravel_2300_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -4.85
+  - 2.0
+  - 0.1246
+- name: gravel_2300_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 2.0
+  - 0.0
+  max:
+  - -4.85
+  - 2.05
+  - 0.129
+- name: gravel_2300_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -4.85
+  - 2.1
+  - 0.1032
+- name: gravel_2300_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 2.1
+  - 0.0
+  max:
+  - -4.85
+  - 2.15
+  - 0.1008
+- name: gravel_2300_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 2.15
+  - 0.0
+  max:
+  - -4.85
+  - 2.1999999999999997
+  - 0.1094
+- name: gravel_2300_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 2.2
+  - 0.0
+  max:
+  - -4.85
+  - 2.25
+  - 0.1204
+- name: gravel_2300_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 2.25
+  - 0.0
+  max:
+  - -4.85
+  - 2.3
+  - 0.1288
+- name: gravel_2300_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -4.85
+  - 2.35
+  - 0.1118
+- name: gravel_2300_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 2.35
+  - 0.0
+  max:
+  - -4.85
+  - 2.4
+  - 0.1214
+- name: gravel_2300_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.9
+  - 2.4
+  - 0.0
+  max:
+  - -4.85
+  - 2.4499999999999997
+  - 0.1022
+- name: gravel_2350_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -4.8
+  - 1.5
+  - 0.1208
+- name: gravel_2350_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 1.5
+  - 0.0
+  max:
+  - -4.8
+  - 1.5499999999999998
+  - 0.1188
+- name: gravel_2350_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 1.55
+  - 0.0
+  max:
+  - -4.8
+  - 1.5999999999999999
+  - 0.103
+- name: gravel_2350_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 1.6
+  - 0.0
+  max:
+  - -4.8
+  - 1.65
+  - 0.1232
+- name: gravel_2350_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -4.8
+  - 1.7
+  - 0.1256
+- name: gravel_2350_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -4.8
+  - 1.75
+  - 0.118
+- name: gravel_2350_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 1.75
+  - 0.0
+  max:
+  - -4.8
+  - 1.7999999999999998
+  - 0.1036
+- name: gravel_2350_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 1.8
+  - 0.0
+  max:
+  - -4.8
+  - 1.8499999999999999
+  - 0.1296
+- name: gravel_2350_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 1.85
+  - 0.0
+  max:
+  - -4.8
+  - 1.9
+  - 0.1234
+- name: gravel_2350_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -4.8
+  - 1.95
+  - 0.1104
+- name: gravel_2350_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -4.8
+  - 2.0
+  - 0.1128
+- name: gravel_2350_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 2.0
+  - 0.0
+  max:
+  - -4.8
+  - 2.05
+  - 0.1112
+- name: gravel_2350_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -4.8
+  - 2.1
+  - 0.1152
+- name: gravel_2350_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 2.1
+  - 0.0
+  max:
+  - -4.8
+  - 2.15
+  - 0.1102
+- name: gravel_2350_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 2.15
+  - 0.0
+  max:
+  - -4.8
+  - 2.1999999999999997
+  - 0.1254
+- name: gravel_2350_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 2.2
+  - 0.0
+  max:
+  - -4.8
+  - 2.25
+  - 0.1246
+- name: gravel_2350_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 2.25
+  - 0.0
+  max:
+  - -4.8
+  - 2.3
+  - 0.1032
+- name: gravel_2350_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -4.8
+  - 2.35
+  - 0.1288
+- name: gravel_2350_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 2.35
+  - 0.0
+  max:
+  - -4.8
+  - 2.4
+  - 0.119
+- name: gravel_2350_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.8500000000000005
+  - 2.4
+  - 0.0
+  max:
+  - -4.8
+  - 2.4499999999999997
+  - 0.1248
+- name: gravel_2400_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -4.75
+  - 1.5
+  - 0.1212
+- name: gravel_2400_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 1.5
+  - 0.0
+  max:
+  - -4.75
+  - 1.5499999999999998
+  - 0.113
+- name: gravel_2400_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 1.55
+  - 0.0
+  max:
+  - -4.75
+  - 1.5999999999999999
+  - 0.122
+- name: gravel_2400_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 1.6
+  - 0.0
+  max:
+  - -4.75
+  - 1.65
+  - 0.129
+- name: gravel_2400_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -4.75
+  - 1.7
+  - 0.1082
+- name: gravel_2400_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -4.75
+  - 1.75
+  - 0.1242
+- name: gravel_2400_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 1.75
+  - 0.0
+  max:
+  - -4.75
+  - 1.7999999999999998
+  - 0.1162
+- name: gravel_2400_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 1.8
+  - 0.0
+  max:
+  - -4.75
+  - 1.8499999999999999
+  - 0.1146
+- name: gravel_2400_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 1.85
+  - 0.0
+  max:
+  - -4.75
+  - 1.9
+  - 0.113
+- name: gravel_2400_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -4.75
+  - 1.95
+  - 0.122
+- name: gravel_2400_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -4.75
+  - 2.0
+  - 0.108
+- name: gravel_2400_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 2.0
+  - 0.0
+  max:
+  - -4.75
+  - 2.05
+  - 0.1256
+- name: gravel_2400_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -4.75
+  - 2.1
+  - 0.125
+- name: gravel_2400_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 2.1
+  - 0.0
+  max:
+  - -4.75
+  - 2.15
+  - 0.1026
+- name: gravel_2400_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 2.15
+  - 0.0
+  max:
+  - -4.75
+  - 2.1999999999999997
+  - 0.1264
+- name: gravel_2400_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 2.2
+  - 0.0
+  max:
+  - -4.75
+  - 2.25
+  - 0.1074
+- name: gravel_2400_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 2.25
+  - 0.0
+  max:
+  - -4.75
+  - 2.3
+  - 0.114
+- name: gravel_2400_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -4.75
+  - 2.35
+  - 0.1184
+- name: gravel_2400_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 2.35
+  - 0.0
+  max:
+  - -4.75
+  - 2.4
+  - 0.1114
+- name: gravel_2400_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.800000000000001
+  - 2.4
+  - 0.0
+  max:
+  - -4.75
+  - 2.4499999999999997
+  - 0.1008
+- name: gravel_2450_4450_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 1.4500000000000002
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 1.5
+  - 0.1256
+- name: gravel_2450_4500_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 1.5
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 1.5499999999999998
+  - 0.1054
+- name: gravel_2450_4550_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 1.55
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 1.5999999999999999
+  - 0.1064
+- name: gravel_2450_4600_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 1.6
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 1.65
+  - 0.124
+- name: gravel_2450_4650_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 1.7
+  - 0.1102
+- name: gravel_2450_4700_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 1.7000000000000002
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 1.75
+  - 0.1264
+- name: gravel_2450_4750_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 1.75
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 1.7999999999999998
+  - 0.121
+- name: gravel_2450_4800_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 1.8
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 1.8499999999999999
+  - 0.1082
+- name: gravel_2450_4850_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 1.85
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 1.9
+  - 0.1004
+- name: gravel_2450_4900_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 1.9000000000000001
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 1.95
+  - 0.1284
+- name: gravel_2450_4950_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 1.9500000000000002
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 2.0
+  - 0.1026
+- name: gravel_2450_5000_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 2.0
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 2.05
+  - 0.1216
+- name: gravel_2450_5050_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 2.0500000000000003
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 2.1
+  - 0.1146
+- name: gravel_2450_5100_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 2.1
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 2.15
+  - 0.1228
+- name: gravel_2450_5150_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 2.15
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 2.1999999999999997
+  - 0.1208
+- name: gravel_2450_5200_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 2.2
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 2.25
+  - 0.1194
+- name: gravel_2450_5250_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 2.25
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 2.3
+  - 0.1148
+- name: gravel_2450_5300_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 2.3000000000000003
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 2.35
+  - 0.1238
+- name: gravel_2450_5350_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 2.35
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 2.4
+  - 0.1028
+- name: gravel_2450_5400_collision
+  classification: ground
+  geometry: box
+  min:
+  - -4.75
+  - 2.4
+  - 0.0
+  max:
+  - -4.699999999999999
+  - 2.4499999999999997
+  - 0.1066
+- name: wood_500_3450_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 0.45
+  - 0.0
+  max:
+  - -6.55
+  - 0.6
+  - 0.1342
+- name: wood_500_3600_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 0.6000000000000001
+  - 0.0
+  max:
+  - -6.55
+  - 0.75
+  - 0.1208
+- name: wood_500_3750_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 0.75
+  - 0.0
+  max:
+  - -6.55
+  - 0.8999999999999999
+  - 0.1304
+- name: wood_500_3900_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 0.9
+  - 0.0
+  max:
+  - -6.55
+  - 1.05
+  - 0.1266
+- name: wood_500_4050_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 1.05
+  - 0.0
+  max:
+  - -6.55
+  - 1.2
+  - 0.1286
+- name: wood_500_4200_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 1.2
+  - 0.0
+  max:
+  - -6.55
+  - 1.3499999999999999
+  - 0.1248
+- name: wood_500_4350_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 1.35
+  - 0.0
+  max:
+  - -6.55
+  - 1.5
+  - 0.1362
+- name: wood_500_4500_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 1.5
+  - 0.0
+  max:
+  - -6.55
+  - 1.65
+  - 0.1216
+- name: wood_500_4650_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -6.55
+  - 1.8
+  - 0.1346
+- name: wood_500_4800_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 1.8
+  - 0.0
+  max:
+  - -6.55
+  - 1.95
+  - 0.1194
+- name: wood_500_4950_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 1.95
+  - 0.0
+  max:
+  - -6.55
+  - 2.1
+  - 0.1188
+- name: wood_500_5100_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 2.0999999999999996
+  - 0.0
+  max:
+  - -6.55
+  - 2.25
+  - 0.1142
+- name: wood_500_5250_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.7
+  - 2.25
+  - 0.0
+  max:
+  - -6.55
+  - 2.4000000000000004
+  - 0.1168
+- name: wood_650_3450_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 0.45
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 0.6
+  - 0.1142
+- name: wood_650_3600_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 0.6000000000000001
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 0.75
+  - 0.1288
+- name: wood_650_3750_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 0.75
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 0.8999999999999999
+  - 0.1366
+- name: wood_650_3900_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 0.9
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 1.05
+  - 0.1164
+- name: wood_650_4050_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 1.05
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 1.2
+  - 0.1176
+- name: wood_650_4200_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 1.2
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 1.3499999999999999
+  - 0.127
+- name: wood_650_4350_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 1.35
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 1.5
+  - 0.1354
+- name: wood_650_4500_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 1.5
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 1.65
+  - 0.1442
+- name: wood_650_4650_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 1.8
+  - 0.1284
+- name: wood_650_4800_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 1.8
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 1.95
+  - 0.12
+- name: wood_650_4950_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 1.95
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 2.1
+  - 0.1136
+- name: wood_650_5100_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.55
+  - 2.0999999999999996
+  - 0.0
+  max:
+  - -6.3999999999999995
+  - 2.25
+  - 0.1168
+- name: wood_800_3450_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.4
+  - 0.45
+  - 0.0
+  max:
+  - -6.25
+  - 0.6
+  - 0.118
+- name: wood_800_3600_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.4
+  - 0.6000000000000001
+  - 0.0
+  max:
+  - -6.25
+  - 0.75
+  - 0.1162
+- name: wood_800_3750_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.4
+  - 0.75
+  - 0.0
+  max:
+  - -6.25
+  - 0.8999999999999999
+  - 0.1104
+- name: wood_800_3900_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.4
+  - 0.9
+  - 0.0
+  max:
+  - -6.25
+  - 1.05
+  - 0.1286
+- name: wood_800_4050_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.4
+  - 1.05
+  - 0.0
+  max:
+  - -6.25
+  - 1.2
+  - 0.1196
+- name: wood_800_4200_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.4
+  - 1.2
+  - 0.0
+  max:
+  - -6.25
+  - 1.3499999999999999
+  - 0.1442
+- name: wood_800_4350_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.4
+  - 1.35
+  - 0.0
+  max:
+  - -6.25
+  - 1.5
+  - 0.1294
+- name: wood_800_4500_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.4
+  - 1.5
+  - 0.0
+  max:
+  - -6.25
+  - 1.65
+  - 0.1344
+- name: wood_800_4650_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.4
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -6.25
+  - 1.8
+  - 0.1144
+- name: wood_800_4800_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.4
+  - 1.8
+  - 0.0
+  max:
+  - -6.25
+  - 1.95
+  - 0.1404
+- name: wood_800_4950_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.4
+  - 1.95
+  - 0.0
+  max:
+  - -6.25
+  - 2.1
+  - 0.1272
+- name: wood_950_3450_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.25
+  - 0.45
+  - 0.0
+  max:
+  - -6.1
+  - 0.6
+  - 0.1406
+- name: wood_950_3600_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.25
+  - 0.6000000000000001
+  - 0.0
+  max:
+  - -6.1
+  - 0.75
+  - 0.13
+- name: wood_950_3750_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.25
+  - 0.75
+  - 0.0
+  max:
+  - -6.1
+  - 0.8999999999999999
+  - 0.1264
+- name: wood_950_3900_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.25
+  - 0.9
+  - 0.0
+  max:
+  - -6.1
+  - 1.05
+  - 0.1254
+- name: wood_950_4050_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.25
+  - 1.05
+  - 0.0
+  max:
+  - -6.1
+  - 1.2
+  - 0.1164
+- name: wood_950_4200_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.25
+  - 1.2
+  - 0.0
+  max:
+  - -6.1
+  - 1.3499999999999999
+  - 0.1118
+- name: wood_950_4350_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.25
+  - 1.35
+  - 0.0
+  max:
+  - -6.1
+  - 1.5
+  - 0.143
+- name: wood_950_4500_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.25
+  - 1.5
+  - 0.0
+  max:
+  - -6.1
+  - 1.65
+  - 0.1268
+- name: wood_950_4650_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.25
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -6.1
+  - 1.8
+  - 0.1388
+- name: wood_950_4800_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.25
+  - 1.8
+  - 0.0
+  max:
+  - -6.1
+  - 1.95
+  - 0.124
+- name: wood_1100_3450_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 0.45
+  - 0.0
+  max:
+  - -5.95
+  - 0.6
+  - 0.1126
+- name: wood_1100_3600_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 0.6000000000000001
+  - 0.0
+  max:
+  - -5.95
+  - 0.75
+  - 0.132
+- name: wood_1100_3750_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 0.75
+  - 0.0
+  max:
+  - -5.95
+  - 0.8999999999999999
+  - 0.1118
+- name: wood_1100_3900_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 0.9
+  - 0.0
+  max:
+  - -5.95
+  - 1.05
+  - 0.1152
+- name: wood_1100_4050_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 1.05
+  - 0.0
+  max:
+  - -5.95
+  - 1.2
+  - 0.1296
+- name: wood_1100_4200_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 1.2
+  - 0.0
+  max:
+  - -5.95
+  - 1.3499999999999999
+  - 0.1206
+- name: wood_1100_4350_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 1.35
+  - 0.0
+  max:
+  - -5.95
+  - 1.5
+  - 0.1448
+- name: wood_1100_4500_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 1.5
+  - 0.0
+  max:
+  - -5.95
+  - 1.65
+  - 0.1142
+- name: wood_1100_4650_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -6.1000000000000005
+  - 1.6500000000000001
+  - 0.0
+  max:
+  - -5.95
+  - 1.8
+  - 0.1368
+- name: wood_1250_3450_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.95
+  - 0.45
+  - 0.0
+  max:
+  - -5.8
+  - 0.6
+  - 0.1312
+- name: wood_1250_3600_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.95
+  - 0.6000000000000001
+  - 0.0
+  max:
+  - -5.8
+  - 0.75
+  - 0.1376
+- name: wood_1250_3750_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.95
+  - 0.75
+  - 0.0
+  max:
+  - -5.8
+  - 0.8999999999999999
+  - 0.1178
+- name: wood_1250_3900_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.95
+  - 0.9
+  - 0.0
+  max:
+  - -5.8
+  - 1.05
+  - 0.1282
+- name: wood_1250_4050_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.95
+  - 1.05
+  - 0.0
+  max:
+  - -5.8
+  - 1.2
+  - 0.1258
+- name: wood_1250_4200_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.95
+  - 1.2
+  - 0.0
+  max:
+  - -5.8
+  - 1.3499999999999999
+  - 0.1254
+- name: wood_1250_4350_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.95
+  - 1.35
+  - 0.0
+  max:
+  - -5.8
+  - 1.5
+  - 0.1402
+- name: wood_1250_4500_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.95
+  - 1.5
+  - 0.0
+  max:
+  - -5.8
+  - 1.65
+  - 0.1446
+- name: wood_1400_3450_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.8
+  - 0.45
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 0.6
+  - 0.1206
+- name: wood_1400_3600_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.8
+  - 0.6000000000000001
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 0.75
+  - 0.1318
+- name: wood_1400_3750_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.8
+  - 0.75
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 0.8999999999999999
+  - 0.1314
+- name: wood_1400_3900_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.8
+  - 0.9
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.05
+  - 0.136
+- name: wood_1400_4050_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.8
+  - 1.05
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.2
+  - 0.1432
+- name: wood_1400_4200_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.8
+  - 1.2
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.3499999999999999
+  - 0.1172
+- name: wood_1400_4350_collision
+  classification: obstacle
+  geometry: box
+  min:
+  - -5.8
+  - 1.35
+  - 0.0
+  max:
+  - -5.6499999999999995
+  - 1.5
+  - 0.1174

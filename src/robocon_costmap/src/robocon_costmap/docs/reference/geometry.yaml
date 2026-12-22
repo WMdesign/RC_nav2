@@ -1,0 +1,8 @@
+frame_id: map
+height: 102
+origin:
+- -6.75
+- -2.6
+resolution: 0.05
+width: 265
+world_sha256: cec3ad998d7215b829fd1b10b612dfa696953cfbd68aff4e2c90e47e2b05c5e6
