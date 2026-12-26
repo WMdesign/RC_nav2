@@ -1,10 +1,71 @@
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable
+from launch.actions import (
+    DeclareLaunchArgument,
+    IncludeLaunchDescription,
+    LogInfo,
+    OpaqueFunction,
+    SetEnvironmentVariable,
+)
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
+
+
+# 基准平地出生高度 z0 = 0.05 m；启动区 2 (platform_09) 顶面高度 z_top = 0.36 m，加 0.01 m 防穿模
+SPAWN_PRESETS = {
+    'start1': ('0.0', '0.0', '0.05', '0.0'),
+    'start2': ('-6.20', '-2.00', '0.42', '1.5708'),
+    'start2_foot': ('-6.20', '-0.30', '0.05', '1.5708'),
+}
+
+
+def _create_spawn_actions(context, *args, **kwargs):
+    zone = LaunchConfiguration('spawn_zone').perform(context).strip()
+    if zone not in SPAWN_PRESETS:
+        raise RuntimeError(
+            f"Unsupported spawn_zone='{zone}'. Valid options: {list(SPAWN_PRESETS.keys())}"
+        )
+
+    px, py, pz, pyaw = SPAWN_PRESETS[zone]
+
+    def resolve_override(preset_val, legacy_name, override_name):
+        ov = LaunchConfiguration(override_name).perform(context).strip()
+        if ov:
+            return ov
+        lv = LaunchConfiguration(legacy_name).perform(context).strip()
+        if lv:
+            return lv
+        return preset_val
+
+    x = resolve_override(px, 'x_pose', 'spawn_x')
+    y = resolve_override(py, 'y_pose', 'spawn_y')
+    z = resolve_override(pz, 'z_pose', 'spawn_z')
+    yaw = resolve_override(pyaw, 'yaw_pose', 'spawn_yaw')
+
+    return [
+        LogInfo(
+            msg=(
+                f"[sim_field] Spawning robocon_dog_proxy | spawn_zone={zone} | "
+                f"pose=({x}, {y}, {z}, yaw={yaw}) | map->odom=identity (planar_move publishes WorldPose)"
+            )
+        ),
+        Node(
+            package='gazebo_ros',
+            executable='spawn_entity.py',
+            output='screen',
+            arguments=[
+                '-topic', 'robot_description',
+                '-entity', 'robocon_dog_proxy',
+                '-x', x,
+                '-y', y,
+                '-z', z,
+                '-Y', yaw,
+                '-spawn_service_timeout', '60',
+            ],
+        ),
+    ]
 
 
 def generate_launch_description():
@@ -22,20 +83,25 @@ def generate_launch_description():
     existing_resource_path = os.environ.get('GAZEBO_RESOURCE_PATH', '')
     resource_path = f"{map_dir}:{existing_resource_path}".rstrip(':')
 
-    x_pose = LaunchConfiguration('x_pose', default='0.0')
-    y_pose = LaunchConfiguration('y_pose', default='0.0')
-    z_pose = LaunchConfiguration('z_pose', default='0.05')
-    yaw_pose = LaunchConfiguration('yaw_pose', default='0.0')
     gui = LaunchConfiguration('gui', default='true')
 
     return LaunchDescription([
         SetEnvironmentVariable('GAZEBO_MODEL_PATH', model_path),
         SetEnvironmentVariable('GAZEBO_RESOURCE_PATH', resource_path),
 
-        DeclareLaunchArgument('x_pose', default_value='0.0'),
-        DeclareLaunchArgument('y_pose', default_value='0.0'),
-        DeclareLaunchArgument('z_pose', default_value='0.05'),
-        DeclareLaunchArgument('yaw_pose', default_value='0.0'),
+        DeclareLaunchArgument(
+            'spawn_zone',
+            default_value='start1',
+            description='Spawn preset: start1 (0,0), start2 (-6.20,-2.00,z=0.42), start2_foot (-6.20,-0.30)',
+        ),
+        DeclareLaunchArgument('spawn_x', default_value='', description='Optional X override'),
+        DeclareLaunchArgument('spawn_y', default_value='', description='Optional Y override'),
+        DeclareLaunchArgument('spawn_z', default_value='', description='Optional Z override'),
+        DeclareLaunchArgument('spawn_yaw', default_value='', description='Optional Yaw override'),
+        DeclareLaunchArgument('x_pose', default_value='', description='Legacy optional X override'),
+        DeclareLaunchArgument('y_pose', default_value='', description='Legacy optional Y override'),
+        DeclareLaunchArgument('z_pose', default_value='', description='Legacy optional Z override'),
+        DeclareLaunchArgument('yaw_pose', default_value='', description='Legacy optional Yaw override'),
         DeclareLaunchArgument('gui', default_value='true'),
 
         IncludeLaunchDescription(
@@ -55,21 +121,10 @@ def generate_launch_description():
             }],
         ),
 
-        Node(
-            package='gazebo_ros',
-            executable='spawn_entity.py',
-            output='screen',
-            arguments=[
-                '-topic', 'robot_description',
-                '-entity', 'robocon_dog_proxy',
-                '-x', x_pose,
-                '-y', y_pose,
-                '-z', z_pose,
-                '-Y', yaw_pose, '-spawn_service_timeout', '60',
-            ],
-        ),
+        OpaqueFunction(function=_create_spawn_actions),
 
-        # 临时提供无漂移定位真值 (map -> odom)，后期替换为感知队友的 3D SLAM 重定位
+        # libgazebo_ros_planar_move 直接以 Gazebo 绝对世界坐标 (WorldPose) 发布 odom -> base_footprint，
+        # 因此无论 spawn_zone 位于何处，静态 map -> odom 均须保持恒等变换 (0, 0, 0, 0, 0, 0) 以避免双重偏移。
         Node(
             package='tf2_ros',
             executable='static_transform_publisher',
