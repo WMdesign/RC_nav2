@@ -248,8 +248,10 @@ struct Waypoint
   double yaw{0.0};
   double fillet_radius{0.30};
   std::vector<Pt2D> points;
+  std::vector<Pt2D> preview_pts;
   std::string profile_str;
   std::string action_mode{"NORMAL"};
+  bool proxy_skip{false};
   double dwell_sec{0.5};
   double timeout_sec{35.0};
   WaypointStatus status{WaypointStatus::PENDING};
@@ -263,6 +265,7 @@ public:
   {
     mission_yaml_ = this->declare_parameter<std::string>("mission_yaml", "");
     auto_start_ = this->declare_parameter<bool>("auto_start", false);
+    proxy_mode_ = this->declare_parameter<bool>("proxy_mode", false);
     retry_limit_ = this->declare_parameter<int>("retry_limit", 2);
     skip_on_failure_ = this->declare_parameter<bool>("skip_on_failure", false);
 
@@ -330,11 +333,11 @@ public:
 
     RCLCPP_INFO(
       this->get_logger(),
-      "MissionManagerNode started | yaml=\"%s\" (%zu segments) | auto_start=%s | "
+      "MissionManagerNode started | yaml=\"%s\" (%zu segments) | auto_start=%s | proxy_mode=%s | "
       "retry_limit=%d | skip_on_failure=%s | profile_settle=%.2fs | resample=%.2fm",
       mission_yaml_.c_str(), waypoints_.size(), auto_start_ ? "true" : "false",
-      retry_limit_, skip_on_failure_ ? "true" : "false", profile_settle_sec_,
-      local_resample_step_);
+      proxy_mode_ ? "true" : "false", retry_limit_, skip_on_failure_ ? "true" : "false",
+      profile_settle_sec_, local_resample_step_);
   }
 
 private:
@@ -408,8 +411,21 @@ private:
         wp.yaw = item["yaw"] ? item["yaw"].as<double>() : 0.0;
         wp.fillet_radius = item["fillet_radius"] ? item["fillet_radius"].as<double>() : 0.30;
         wp.action_mode = item["action_mode"] ? item["action_mode"].as<std::string>() : "NORMAL";
+        wp.proxy_skip = item["proxy_skip"] ? item["proxy_skip"].as<bool>() : false;
         wp.dwell_sec = item["dwell_sec"] ? item["dwell_sec"].as<double>() : 0.5;
         wp.timeout_sec = item["timeout_sec"] ? item["timeout_sec"].as<double>() : 35.0;
+
+        if (wp.type != SegmentType::YASTAR && wp.points.size() >= 2) {
+          if (wp.type == SegmentType::LOCAL_STRAIGHT) {
+            wp.preview_pts = resampleArcLength(wp.points, local_resample_step_);
+          } else if (wp.type == SegmentType::LOCAL_POLYLINE) {
+            wp.preview_pts = generateFilletedPolyline(
+              wp.points, wp.fillet_radius, local_resample_step_);
+          } else if (wp.type == SegmentType::LOCAL_SPLINE) {
+            wp.preview_pts = generateCatmullRomCentripetal(
+              wp.points, local_resample_step_, 0.5);
+          }
+        }
 
         if (item["profile"] && item["profile"].IsMap()) {
           std::ostringstream pss;
@@ -530,6 +546,23 @@ private:
     }
 
     auto & wp = waypoints_[current_idx_];
+
+    if (proxy_mode_ && wp.proxy_skip) {
+      wp.status = WaypointStatus::DONE;
+      profile_sent_ = false;
+      retries_ = 0;
+      RCLCPP_INFO(
+        this->get_logger(),
+        "[PROXY SKIP] Skipping 3D obstacle segment [%zu/%zu] %s (mode=%s)",
+        current_idx_ + 1, waypoints_.size(), wp.name.c_str(), wp.action_mode.c_str());
+      ++current_idx_;
+      if (current_idx_ >= waypoints_.size()) {
+        finishMission();
+      } else {
+        state_ = MissionState::DISPATCHING;
+      }
+      return;
+    }
 
     // Phase 1: publish mode_cmd + follower_profile, then wait profile_settle_sec_ on ROS clock.
     if (!profile_sent_) {
@@ -916,6 +949,41 @@ private:
       label.text = std::to_string(i + 1) + ":" + wp.name;
       arr.markers.push_back(std::move(label));
 
+      // Render translucent LINE_STRIP trajectory preview for all LOCAL_* segments.
+      if (wp.type != SegmentType::YASTAR && wp.preview_pts.size() >= 2) {
+        visualization_msgs::msg::Marker traj_m;
+        traj_m.header.stamp = stamp;
+        traj_m.header.frame_id = global_frame_;
+        traj_m.ns = "local_traj_preview";
+        traj_m.id = static_cast<int>(i);
+        traj_m.type = visualization_msgs::msg::Marker::LINE_STRIP;
+        traj_m.action = visualization_msgs::msg::Marker::ADD;
+        traj_m.pose.orientation.w = 1.0;
+        traj_m.scale.x = 0.035;
+        if (wp.proxy_skip) {
+          // 3D obstacle crossing preview: translucent warm orange/yellow.
+          traj_m.color.r = 1.0f;
+          traj_m.color.g = 0.65f;
+          traj_m.color.b = 0.10f;
+          traj_m.color.a = 0.65f;
+        } else {
+          // Planar local trajectory preview: translucent light cyan.
+          traj_m.color.r = 0.10f;
+          traj_m.color.g = 0.90f;
+          traj_m.color.b = 1.0f;
+          traj_m.color.a = 0.70f;
+        }
+        traj_m.points.reserve(wp.preview_pts.size());
+        for (const auto & pt : wp.preview_pts) {
+          geometry_msgs::msg::Point gp;
+          gp.x = pt.x;
+          gp.y = pt.y;
+          gp.z = 0.04;
+          traj_m.points.push_back(gp);
+        }
+        arr.markers.push_back(std::move(traj_m));
+      }
+
       // Render spline control points for LOCAL_SPLINE segments.
       if (wp.type == SegmentType::LOCAL_SPLINE) {
         for (const auto & cp : wp.points) {
@@ -982,6 +1050,7 @@ private:
   // Parameters
   std::string mission_yaml_;
   bool auto_start_{false};
+  bool proxy_mode_{false};
   int retry_limit_{2};
   bool skip_on_failure_{false};
 

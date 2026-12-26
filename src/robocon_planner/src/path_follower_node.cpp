@@ -217,6 +217,10 @@ private:
 
   void pathCallback(const nav_msgs::msg::Path::SharedPtr msg)
   {
+    cte_max_abs_ = 0.0;
+    cte_sum_sq_ = 0.0;
+    cte_samples_ = 0;
+
     if (!msg || msg->poses.empty()) {
       path_.poses.clear();
       closest_idx_ = 0;
@@ -547,6 +551,15 @@ private:
     const double elapsed_s = (track_start_time_.nanoseconds() > 0)
       ? (this->now() - track_start_time_).seconds()
       : 0.0;
+    const double max_cte = cte_max_abs_;
+    const double rms_cte = (cte_samples_ > 0)
+      ? std::sqrt(cte_sum_sq_ / static_cast<double>(cte_samples_))
+      : 0.0;
+    const size_t cte_n = cte_samples_;
+    cte_max_abs_ = 0.0;
+    cte_sum_sq_ = 0.0;
+    cte_samples_ = 0;
+
     stopRobot();
     path_.poses.clear();
     closest_idx_ = 0;
@@ -558,8 +571,9 @@ private:
 
     RCLCPP_INFO(
       this->get_logger(),
-      "Goal reached in %.2f s | pos_err=%.3f m | yaw_err=%.3f rad",
-      elapsed_s, dist_err, yaw_err);
+      "Goal reached in %.2f s | pos_err=%.3f m | yaw_err=%.3f rad | "
+      "max_cte=%.3f m | rms_cte=%.3f m (n=%zu)",
+      elapsed_s, dist_err, yaw_err, max_cte, rms_cte, cte_n);
   }
 
   void controlLoop()
@@ -822,6 +836,14 @@ private:
       target_wz = std::clamp(kp_yaw_ * heading_err, -max_wz_, max_wz_);
       wz_filtered_ = target_wz;
     } else {
+      // Accumulate cross-track error (CTE) telemetry during TRACKING.
+      const double abs_ey = std::abs(e_y);
+      if (abs_ey > cte_max_abs_) {
+        cte_max_abs_ = abs_ey;
+      }
+      cte_sum_sq_ += e_y * e_y;
+      ++cte_samples_;
+
       // 7. Speed planning (restricted-layer cap, heading/bend scaling, goal deceleration).
       double speed_cap = max_vx_;
       const int8_t max_occ = queryMaxUpcomingCost(robot_x, robot_y);
@@ -974,6 +996,10 @@ private:
   double curr_vy_{0.0};
   double curr_wz_{0.0};
   double wz_filtered_{0.0};
+
+  double cte_max_abs_{0.0};
+  double cte_sum_sq_{0.0};
+  size_t cte_samples_{0};
 
   int replan_attempts_{0};
   bool has_replanned_{false};

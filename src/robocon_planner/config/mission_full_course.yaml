@@ -1,0 +1,403 @@
+# ROBOCON 2027 顺时针全赛程 9 障碍完整比赛剧本（18 段）
+# 坐标系: map (原点在场地中心, 有效区域 x in [-7.0, 7.0], y in [-3.0, 3.0])
+# proxy_mode=true 时自动跳过 proxy_skip=true 的 3D 越障段，便于轮式代理车完成全场对正与平面障碍彩排；
+# proxy_mode=false（默认，真机正式赛模式）时严格执行全部 18 段。
+waypoints:
+  # 1. 启动区 2 (platform_09: c=(-6.20,-2.00)) -> 沿 20° 斜坡 (ramp_10: y=[-1.60,-0.611]) 直下至坡底平地
+  - name: "start2_ramp_down"
+    type: "LOCAL_STRAIGHT"
+    x: -6.20
+    y: -0.10
+    yaw: 1.5708
+    action_mode: "RAMP_DOWN"
+    proxy_skip: false
+    dwell_sec: 0.5
+    timeout_sec: 25.0
+    points:
+      - [-6.20, -2.00]
+      - [-6.20, -1.60]
+      - [-6.20, -0.61]
+      - [-6.20, -0.10]
+    profile:
+      max_vx: 0.20
+      restricted_vx: 0.20
+      lookahead_dist: 0.25
+      stanley_k: 1.8
+      xy_tol: 0.06
+      goal_yaw_align: 0
+      ignore_guard: 1
+      allow_replan: 0
+
+  # 2. L 形砖木坑南短边 (x=[-6.70,-5.70], y=0.45) 正中入口前 0.55 m 对正（朝向 +Y）
+  - name: "pit_south_align"
+    type: "YASTAR"
+    x: -6.20
+    y: -0.10
+    yaw: 1.5708
+    action_mode: "NORMAL"
+    proxy_skip: false
+    dwell_sec: 0.6
+    timeout_sec: 40.0
+    profile:
+      xy_tol: 0.05
+      yaw_tol: 0.05
+      goal_yaw_align: 1
+      ignore_guard: 0
+      allow_replan: 1
+
+  # 3. L 形砖木坑: 南短边中线进 -> 内拐角 (-6.20, 1.95) r=0.35 m 圆角右转 90° -> 东短边 (x=-4.70, y=[1.45,2.45]) 出
+  - name: "pit_l_cross"
+    type: "LOCAL_POLYLINE"
+    x: -4.15
+    y: 1.95
+    yaw: 0.0
+    fillet_radius: 0.35
+    action_mode: "PIT_CROSS"
+    proxy_skip: true
+    dwell_sec: 0.5
+    timeout_sec: 35.0
+    points:
+      - [-6.20, -0.10]
+      - [-6.20, 1.95]
+      - [-4.15, 1.95]
+    profile:
+      max_vx: 0.20
+      restricted_vx: 0.20
+      lookahead_dist: 0.20
+      stanley_k: 1.6
+      xy_tol: 0.06
+      goal_yaw_align: 0
+      ignore_guard: 1
+      allow_replan: 0
+
+  # 4. 单木桥 (platform_04: x=[-2.50,0.50], y=[1.80,2.20]) 西短边正中入口前 0.55 m 高精度对正（朝向 +X）
+  - name: "bridge_west_align"
+    type: "YASTAR"
+    x: -3.05
+    y: 2.00
+    yaw: 0.0
+    action_mode: "NORMAL"
+    proxy_skip: false
+    dwell_sec: 1.0
+    timeout_sec: 35.0
+    profile:
+      max_vx: 0.30
+      xy_tol: 0.03
+      yaw_tol: 0.03
+      goal_yaw_align: 1
+      ignore_guard: 0
+      allow_replan: 1
+
+  # 5. 单木桥: 沿 3000 mm 桥面严格中轴线 y=2.00 直穿至东侧落地安全点 (1.05, 2.00)
+  - name: "bridge_cross"
+    type: "LOCAL_STRAIGHT"
+    x: 1.05
+    y: 2.00
+    yaw: 0.0
+    action_mode: "BRIDGE_WALK"
+    proxy_skip: true
+    dwell_sec: 0.5
+    timeout_sec: 35.0
+    points:
+      - [-3.05, 2.00]
+      - [-2.50, 2.00]
+      - [0.50, 2.00]
+      - [1.05, 2.00]
+    profile:
+      max_vx: 0.18
+      restricted_vx: 0.18
+      lookahead_dist: 0.22
+      stanley_k: 2.0
+      xy_tol: 0.05
+      goal_yaw_align: 0
+      ignore_guard: 1
+      allow_replan: 0
+
+  # 6. 高墙 (high_wall_00: x=[1.96,2.04], y=[1.60,2.40], z=0.30) 西侧正中前 0.51 m 对正（朝向 +X）
+  - name: "wall_west_align"
+    type: "YASTAR"
+    x: 1.45
+    y: 2.00
+    yaw: 0.0
+    action_mode: "NORMAL"
+    proxy_skip: false
+    dwell_sec: 1.0
+    timeout_sec: 35.0
+    profile:
+      max_vx: 0.28
+      xy_tol: 0.04
+      yaw_tol: 0.04
+      goal_yaw_align: 1
+      ignore_guard: 0
+      allow_replan: 1
+
+  # 7. 高墙: 跨越 300 mm 高墙至东侧落地平地 (2.60, 2.00)
+  - name: "wall_jump"
+    type: "LOCAL_STRAIGHT"
+    x: 2.60
+    y: 2.00
+    yaw: 0.0
+    action_mode: "WALL_JUMP"
+    proxy_skip: true
+    dwell_sec: 0.5
+    timeout_sec: 20.0
+    points:
+      - [1.45, 2.00]
+      - [2.00, 2.00]
+      - [2.60, 2.00]
+    profile:
+      max_vx: 0.20
+      restricted_vx: 0.20
+      lookahead_dist: 0.25
+      stanley_k: 1.8
+      xy_tol: 0.06
+      goal_yaw_align: 0
+      ignore_guard: 1
+      allow_replan: 0
+
+  # 8. 梅花桩西平台 (platform_03: x=[3.70,4.50], y=[1.70,2.50]) 正中前 0.55 m 对正（朝向 +X）
+  - name: "piles_west_align"
+    type: "YASTAR"
+    x: 3.15
+    y: 2.10
+    yaw: 0.0
+    action_mode: "NORMAL"
+    proxy_skip: false
+    dwell_sec: 1.0
+    timeout_sec: 35.0
+    profile:
+      max_vx: 0.28
+      xy_tol: 0.04
+      yaw_tol: 0.04
+      goal_yaw_align: 1
+      ignore_guard: 0
+      allow_replan: 1
+
+  # 9. 梅花桩: 沿中轴线 y=2.10 经西平台 -> 6 桩 -> 东平台中心 (platform_02: c=(6.05,2.10)) 落地
+  - name: "piles_cross"
+    type: "LOCAL_STRAIGHT"
+    x: 6.05
+    y: 2.10
+    yaw: 0.0
+    action_mode: "PILE_STEP"
+    proxy_skip: true
+    dwell_sec: 0.5
+    timeout_sec: 40.0
+    points:
+      - [3.15, 2.10]
+      - [4.10, 2.10]
+      - [6.05, 2.10]
+    profile:
+      max_vx: 0.15
+      restricted_vx: 0.15
+      lookahead_dist: 0.22
+      stanley_k: 1.8
+      xy_tol: 0.06
+      goal_yaw_align: 0
+      ignore_guard: 1
+      allow_replan: 0
+
+  # 10. 绕桩北端必达区对正（复用已实测通过参数）
+  - name: "slalom_north_entry"
+    type: "YASTAR"
+    x: 6.00
+    y: 0.25
+    yaw: -0.68
+    action_mode: "NORMAL"
+    proxy_skip: false
+    dwell_sec: 0.5
+    timeout_sec: 45.0
+    profile:
+      xy_tol: 0.06
+      yaw_tol: 0.08
+      goal_yaw_align: 1
+      ignore_guard: 0
+      allow_replan: 1
+
+  # 11. L 形 6 桩连续 S 弯绕桩（复用已实测通过 15 控制点与 profile）
+  - name: "slalom_s_curve"
+    type: "LOCAL_SPLINE"
+    x: 2.85
+    y: -2.00
+    yaw: -2.27
+    action_mode: "SLALOM"
+    proxy_skip: false
+    dwell_sec: 0.5
+    timeout_sec: 90.0
+    points:
+      - [6.00, 0.25]
+      - [6.50, -0.20]
+      - [6.00, -0.65]
+      - [5.50, -1.10]
+      - [6.00, -1.55]
+      - [6.48, -1.96]
+      - [6.32, -2.32]
+      - [5.88, -2.46]
+      - [5.55, -2.00]
+      - [5.10, -1.50]
+      - [4.65, -2.00]
+      - [4.20, -2.50]
+      - [3.75, -2.00]
+      - [3.30, -1.50]
+      - [2.85, -2.00]
+    profile:
+      max_vx: 0.28
+      restricted_vx: 0.28
+      max_wz: 1.55
+      lookahead_dist: 0.16
+      stanley_k: 1.15
+      xy_tol: 0.08
+      goal_yaw_align: 0
+      ignore_guard: 1
+      allow_replan: 0
+
+  # 12. 限高架东入口正中对正（复用已实测通过坐标与 profile）
+  - name: "limit_frame_east_align"
+    type: "YASTAR"
+    x: 2.05
+    y: -2.02
+    yaw: 3.1416
+    action_mode: "LOW_CRAWL"
+    proxy_skip: false
+    dwell_sec: 1.0
+    timeout_sec: 30.0
+    profile:
+      max_vx: 0.28
+      xy_tol: 0.05
+      yaw_tol: 0.05
+      goal_yaw_align: 1
+      ignore_guard: 0
+      allow_replan: 1
+
+  # 13. 限高架东进西出中线直穿（复用已实测通过段与 profile）
+  - name: "limit_frame_cross"
+    type: "LOCAL_STRAIGHT"
+    x: -0.15
+    y: -2.02
+    yaw: 3.1416
+    action_mode: "LOW_CRAWL"
+    proxy_skip: false
+    dwell_sec: 0.5
+    timeout_sec: 25.0
+    points:
+      - [2.05, -2.02]
+      - [1.00, -2.02]
+      - [-0.15, -2.02]
+    profile:
+      max_vx: 0.22
+      lookahead_dist: 0.25
+      stanley_k: 2.0
+      xy_tol: 0.08
+      goal_yaw_align: 0
+      ignore_guard: 1
+      allow_replan: 0
+
+  # 14. 轮胎阵 (x=[-3.115,-0.885], y=[-2.555,-1.445]) 东短边正中前 0.585 m 对正（朝向 -X）
+  - name: "tire_east_align"
+    type: "YASTAR"
+    x: -0.30
+    y: -2.00
+    yaw: 3.1416
+    action_mode: "NORMAL"
+    proxy_skip: false
+    dwell_sec: 0.8
+    timeout_sec: 30.0
+    profile:
+      max_vx: 0.28
+      xy_tol: 0.05
+      yaw_tol: 0.05
+      goal_yaw_align: 1
+      ignore_guard: 0
+      allow_replan: 1
+
+  # 15. 轮胎阵: 沿 2200 mm 长轴中线 y=-2.00 直穿至西侧平地 (-3.55, -2.00)
+  - name: "tire_cross"
+    type: "LOCAL_STRAIGHT"
+    x: -3.55
+    y: -2.00
+    yaw: 3.1416
+    action_mode: "TIRE_WALK"
+    proxy_skip: true
+    dwell_sec: 0.5
+    timeout_sec: 30.0
+    points:
+      - [-0.30, -2.00]
+      - [-0.885, -2.00]
+      - [-3.115, -2.00]
+      - [-3.55, -2.00]
+    profile:
+      max_vx: 0.20
+      restricted_vx: 0.20
+      lookahead_dist: 0.25
+      stanley_k: 1.8
+      xy_tol: 0.06
+      goal_yaw_align: 0
+      ignore_guard: 1
+      allow_replan: 0
+
+  # 16. 沟壑组合台阶 (stairs_07_00 东缘 x=-4.00, y=[-2.40,-1.60]) 正中前 0.45 m 对正（朝向 -X）
+  - name: "stairs_east_align"
+    type: "YASTAR"
+    x: -3.55
+    y: -2.00
+    yaw: 3.1416
+    action_mode: "NORMAL"
+    proxy_skip: false
+    dwell_sec: 1.0
+    timeout_sec: 35.0
+    profile:
+      max_vx: 0.28
+      xy_tol: 0.04
+      yaw_tol: 0.04
+      goal_yaw_align: 1
+      ignore_guard: 0
+      allow_replan: 1
+
+  # 17. 沟壑组合台阶: 沿中线 y=-2.00 直上 3 级台阶停稳于东顶台 (platform_08) 中心 (-5.04, -2.00)
+  - name: "stairs_up"
+    type: "LOCAL_STRAIGHT"
+    x: -5.04
+    y: -2.00
+    yaw: 3.1416
+    action_mode: "STAIR_UP"
+    proxy_skip: true
+    dwell_sec: 0.8
+    timeout_sec: 25.0
+    points:
+      - [-3.55, -2.00]
+      - [-4.00, -2.00]
+      - [-5.04, -2.00]
+    profile:
+      max_vx: 0.18
+      restricted_vx: 0.18
+      lookahead_dist: 0.22
+      stanley_k: 1.8
+      xy_tol: 0.05
+      goal_yaw_align: 0
+      ignore_guard: 1
+      allow_replan: 0
+
+  # 18. 跨过 360 mm 沟壑 (x=[-5.80,-5.44]) 精准停入启动区 2 (platform_09: 800x800 mm) 中心 (-6.20, -2.00)
+  - name: "gap_cross_to_start2"
+    type: "LOCAL_STRAIGHT"
+    x: -6.20
+    y: -2.00
+    yaw: 3.1416
+    action_mode: "GAP_CROSS"
+    proxy_skip: true
+    dwell_sec: 0.5
+    timeout_sec: 25.0
+    points:
+      - [-5.04, -2.00]
+      - [-5.62, -2.00]
+      - [-6.20, -2.00]
+    profile:
+      max_vx: 0.18
+      restricted_vx: 0.18
+      lookahead_dist: 0.22
+      stanley_k: 1.8
+      xy_tol: 0.04
+      yaw_tol: 0.05
+      goal_yaw_align: 1
+      ignore_guard: 1
+      allow_replan: 0
